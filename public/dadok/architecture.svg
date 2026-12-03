@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="t d">
   <title id="t">dadok.kr system architecture</title>
-  <desc id="d">Users and search crawlers reach a Next.js web worker on Cloudflare. An API worker keeps secrets, caches responses, and calls external APIs through a global rate limiter. A Cloudflare Tunnel connects the API worker to a Spring Boot and MongoDB backend running on a home mini PC.</desc>
+  <desc id="d">Users and search crawlers reach a Next.js web worker on Cloudflare. An API worker keeps secrets, caches responses, calls Kakao directly, and calls Coupang through a global rate limiter. A Cloudflare Tunnel connects the API worker to a Spring Boot and MongoDB backend running on a home mini PC, which calls the library API under a daily call budget.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
@@ -74,7 +74,7 @@
   <rect class="ext" x="1130" y="700" width="430" height="150" rx="14"/>
   <text x="1156" y="748" class="h">Library OpenAPI</text>
   <text x="1156" y="782" class="s">30,000 calls / day</text>
-  <text x="1156" y="814" class="s">key bound to one IP address</text>
+  <text x="1156" y="814" class="s">key works only from registered IPs</text>
 
   <!-- home mini PC -->
   <rect class="group" x="40" y="640" width="1000" height="320" rx="20"/>
@@ -94,7 +94,7 @@
   <text x="466" y="812" class="s">schedulers: crawl · backfill · alerts · digest</text>
   <text x="466" y="852" class="a">daily call budget, persisted counter</text>
   <text x="466" y="884" class="a">cutoffs at 60 / 85 / 90 % · hard stop at 100 %</text>
-  <text x="466" y="916" class="s">250K cover images cached on disk</text>
+  <text x="466" y="916" class="s">290K cover images cached on disk</text>
 
   <!-- arrows -->
   <path class="line" d="M160 170 V298" marker-end="url(#arrow)"/>
