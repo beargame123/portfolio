@@ -23,7 +23,7 @@
 
   <rect class="bg" width="1600" height="1000" rx="24"/>
 
-  <text x="50" y="74" class="t">ZeroSet — collection pipeline and ledger</text>
+  <text x="50" y="74" class="t">ZeroSet collection pipeline and ledger</text>
   <text x="50" y="110" class="s">IT asset management · Kotlin · Spring Boot · MongoDB · RabbitMQ · GraphQL</text>
 
   <!-- pipeline row -->

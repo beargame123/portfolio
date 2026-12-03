@@ -27,7 +27,7 @@
 
   <rect class="bg" width="1600" height="1000" rx="24"/>
 
-  <text x="1560" y="62" text-anchor="end" class="h">dadok.kr — system architecture</text>
+  <text x="1560" y="62" text-anchor="end" class="h">dadok.kr system architecture</text>
   <text x="1560" y="94" text-anchor="end" class="a">amber = guards against external quotas and failures</text>
 
   <!-- clients -->
@@ -52,7 +52,7 @@
   <text x="96" y="508" class="s">book · author · category pages</text>
 
   <rect class="box" x="560" y="290" width="450" height="118" rx="14"/>
-  <text x="586" y="330" class="h">API Worker — gateway</text>
+  <text x="586" y="330" class="h">API Worker (gateway)</text>
   <text x="586" y="362" class="s">secrets stay server-side · CORS</text>
   <text x="586" y="392" class="s">edge cache · crawler gate · in-flight dedup</text>
 
