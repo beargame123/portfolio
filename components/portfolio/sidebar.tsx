@@ -33,8 +33,10 @@ export function Sidebar() {
     return () => observer.disconnect()
   }, [])
 
+  // 창 높이가 사이드바 내용(약 870px)보다 낮으면 고정된 사이드바 아래쪽(연락처·내비)이 페이지를 끝까지 내려도 안 보인다 —
+  // 900px 이상에서만 고정한다(2026-12-03 재검토). -mx-2·px-2 는 overflow 영역 안에 포커스 테두리(바깥 4px) 자리를 남긴다.
   return (
-    <header className="mb-14 lg:sticky lg:top-0 lg:mb-0 lg:flex lg:flex-col lg:py-24">
+    <header className="mb-14 lg:-mx-2 lg:mb-0 lg:flex lg:flex-col lg:px-2 lg:py-24 lg:[@media(min-height:900px)]:sticky lg:[@media(min-height:900px)]:top-0 lg:[@media(min-height:900px)]:max-h-screen lg:[@media(min-height:900px)]:self-start lg:[@media(min-height:900px)]:overflow-y-auto">
       <div>
         <Image
           src={portfolioData.profileImageUrl || "/placeholder.svg"}
@@ -59,6 +61,21 @@ export function Sidebar() {
         <p className="mt-2 max-w-xs text-[14px] leading-relaxed text-slate-600 dark:text-slate-400">
           새로운 개념을 배울 때, 빠름보다 깊게 이해하는 걸 추구합니다.
         </p>
+        <div className="mt-5 flex items-center gap-2">
+          <Link
+            href="/resume"
+            className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-700 transition-colors hover:bg-amber-500/15 dark:text-amber-300"
+          >
+            이력서
+          </Link>
+          <a
+            href="/resume.pdf"
+            download
+            className="rounded-md border border-black/10 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-black/[0.03] dark:border-white/15 dark:text-slate-300 dark:hover:bg-white/5"
+          >
+            PDF 내려받기
+          </a>
+        </div>
 
         <nav className="mt-16 hidden lg:block" aria-label="In-page">
           <ul className="space-y-4">

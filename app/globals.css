@@ -113,3 +113,19 @@ body {
     color: #0a0f1c;
   }
 }
+
+/* 이력서(/resume) 인쇄·PDF 용 — A4, 흰 배경 */
+@page {
+  size: A4;
+  margin: 13mm 14mm;
+}
+@media print {
+  /* next-themes 가 html 에 인라인으로 넣는 color-scheme: dark 가 남으면 용지 여백이 검게 찍힌다 */
+  html {
+    color-scheme: light !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+}

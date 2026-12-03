@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="t d">
+  <title id="t">dadok.kr system architecture</title>
+  <desc id="d">Users and search crawlers reach a Next.js frontend worker on Cloudflare. An API worker keeps secrets, caches responses, calls Kakao directly, and calls Coupang through a global rate limiter. A Cloudflare Tunnel connects the API worker to a Spring Boot and MongoDB backend running on a home mini PC, which calls the library API under a daily call budget.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f59e0b"/>
+    </marker>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .bg { fill: #0b1220; }
+      .group { fill: #111a2e; stroke: #263247; stroke-width: 2; }
+      .box { fill: #172238; stroke: #3b4a66; stroke-width: 2; }
+      .hot { fill: #23200f; stroke: #f59e0b; stroke-width: 2.5; }
+      .ext { fill: #0f1a2b; stroke: #3b4a66; stroke-width: 2; stroke-dasharray: 8 6; }
+      .gl { fill: #7c8aa5; font-size: 20px; font-weight: 600; letter-spacing: 2px; }
+      .h { fill: #f1f5f9; font-size: 26px; font-weight: 700; }
+      .s { fill: #a8b3c7; font-size: 20px; }
+      .a { fill: #fbbf24; font-size: 20px; font-weight: 600; }
+      .lbl { fill: #94a3b8; font-size: 19px; }
+      .line { stroke: #94a3b8; stroke-width: 2.5; fill: none; }
+      .lineAmber { stroke: #f59e0b; stroke-width: 2.5; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1600" height="1000" rx="24"/>
+
+  <text x="1560" y="62" text-anchor="end" class="h">dadok.kr — system architecture</text>
+  <text x="1560" y="94" text-anchor="end" class="a">amber = guards against external quotas and failures</text>
+
+  <!-- clients -->
+  <rect class="box" x="70" y="80" width="180" height="90" rx="14"/>
+  <text x="160" y="118" text-anchor="middle" class="h">Users</text>
+  <text x="160" y="148" text-anchor="middle" class="s">web · mobile</text>
+
+  <rect class="box" x="290" y="80" width="180" height="90" rx="14"/>
+  <text x="380" y="118" text-anchor="middle" class="h">Crawlers</text>
+  <text x="380" y="148" text-anchor="middle" class="s">Naver · Google</text>
+
+  <!-- cloudflare edge -->
+  <rect class="group" x="40" y="230" width="1000" height="340" rx="20"/>
+  <text x="560" y="270" class="gl">CLOUDFLARE EDGE</text>
+
+  <rect class="box" x="70" y="300" width="400" height="240" rx="14"/>
+  <text x="96" y="344" class="h">Frontend Worker</text>
+  <text x="96" y="380" class="s">Next.js 16 (OpenNext)</text>
+  <text x="96" y="412" class="s">SSR + ISR: book 7d · author 1d</text>
+  <text x="96" y="444" class="s">R2 incremental cache</text>
+  <text x="96" y="476" class="s">cache interception before SSR</text>
+  <text x="96" y="508" class="s">book · author · category pages</text>
+
+  <rect class="box" x="560" y="290" width="450" height="118" rx="14"/>
+  <text x="586" y="330" class="h">API Worker — gateway</text>
+  <text x="586" y="362" class="s">secrets stay server-side · CORS</text>
+  <text x="586" y="392" class="s">edge cache · crawler gate · in-flight dedup</text>
+
+  <rect class="hot" x="700" y="446" width="310" height="104" rx="14"/>
+  <text x="722" y="484" class="h">Global rate limiter</text>
+  <text x="722" y="512" class="a">Durable Object · 30/min · 8/s</text>
+  <text x="722" y="538" class="a">1,000/h · fail-closed</text>
+
+  <!-- external APIs -->
+  <text x="1130" y="270" class="gl">EXTERNAL APIS</text>
+  <rect class="ext" x="1130" y="290" width="430" height="118" rx="14"/>
+  <text x="1156" y="338" class="h">Kakao Book Search</text>
+  <text x="1156" y="372" class="s">30,000 calls / day</text>
+
+  <rect class="ext" x="1130" y="446" width="430" height="104" rx="14"/>
+  <text x="1156" y="490" class="h">Coupang Partners API</text>
+  <text x="1156" y="522" class="s">50 calls / min limit · HMAC</text>
+
+  <rect class="ext" x="1130" y="700" width="430" height="150" rx="14"/>
+  <text x="1156" y="748" class="h">Library OpenAPI</text>
+  <text x="1156" y="782" class="s">30,000 calls / day</text>
+  <text x="1156" y="814" class="s">key works only from registered IPs</text>
+
+  <!-- home mini PC -->
+  <rect class="group" x="40" y="640" width="1000" height="320" rx="20"/>
+  <text x="70" y="680" class="gl">HOME MINI PC · N100 · DOCKER</text>
+
+  <rect class="box" x="70" y="700" width="290" height="104" rx="14"/>
+  <text x="94" y="742" class="h">MongoDB</text>
+  <text x="94" y="774" class="s">310K books · reviews</text>
+
+  <rect class="box" x="70" y="830" width="290" height="104" rx="14"/>
+  <text x="94" y="872" class="h">External SSD</text>
+  <text x="94" y="904" class="a">sentinel · hourly alert</text>
+
+  <rect class="box" x="440" y="700" width="570" height="234" rx="14"/>
+  <text x="466" y="744" class="h">Spring Boot 3.5 + Kotlin 2.0</text>
+  <text x="466" y="780" class="s">corpus API · sitemap (320K URLs) · sync · login</text>
+  <text x="466" y="812" class="s">schedulers: crawl · backfill · alerts · digest</text>
+  <text x="466" y="852" class="a">daily call budget, persisted counter</text>
+  <text x="466" y="884" class="a">cutoffs at 60 / 85 / 90 % · hard stop at 100 %</text>
+  <text x="466" y="916" class="s">290K cover images cached on disk</text>
+
+  <!-- arrows -->
+  <path class="line" d="M160 170 V298" marker-end="url(#arrow)"/>
+  <path class="line" d="M380 170 V298" marker-end="url(#arrow)"/>
+
+  <path class="line" d="M470 350 H558" marker-end="url(#arrow)"/>
+  <text x="514" y="336" text-anchor="middle" class="lbl">/api</text>
+
+  <path class="line" d="M1010 350 H1128" marker-end="url(#arrow)"/>
+
+  <path class="lineAmber" d="M855 408 V444" marker-end="url(#arrowAmber)"/>
+  <path class="lineAmber" d="M1010 498 H1128" marker-end="url(#arrowAmber)"/>
+
+  <path class="line" d="M630 408 V698" marker-end="url(#arrow)"/>
+  <text x="648" y="612" class="lbl">Cloudflare Tunnel</text>
+
+  <path class="line" d="M440 752 H362" marker-end="url(#arrow)"/>
+  <path class="line" d="M440 882 H362" marker-end="url(#arrow)"/>
+
+  <path class="lineAmber" d="M1010 775 H1128" marker-end="url(#arrowAmber)"/>
+</svg>
