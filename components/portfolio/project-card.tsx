@@ -92,7 +92,13 @@ export function ProjectCard({ project, detail = "accordion" }: ProjectCardProps)
                   {project.shortDescription}
                 </DialogDescription>
               </DialogHeader>
-              <div className="thin-scroll overflow-y-auto px-5 py-5">
+              {/* tabIndex: 창이 열리면 본문에 포커스가 와서 키보드(방향키·Space·PageDown)로 스크롤된다 — 없으면 닫기 버튼에 포커스가 가 Space 가 창을 닫는다 */}
+              <div
+                tabIndex={0}
+                role="region"
+                aria-label={`${project.name} 상세`}
+                className="thin-scroll overflow-y-auto px-5 py-5 focus-visible:-outline-offset-2"
+              >
                 <ProjectDetails project={project} />
                 {hasProjectLinks(project) && (
                   <div className="mt-4 flex items-center gap-4 border-t border-black/[0.08] pt-3 dark:border-white/[0.08]">

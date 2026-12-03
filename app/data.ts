@@ -135,14 +135,14 @@ export interface PortfolioData {
 
 const basePortfolioData: PortfolioData = {
   name: "김호영",
-  title: "Backend 개발자",
+  title: "Backend Developer",
   siteUrl: "https://portfolio-red-phi-28.vercel.app",
   careerSummary: "총 경력 약 3년 2개월 — 재직 약 1년 8개월(제론소프트엔·휴라) + 프리랜서 1년 6개월",
   profileImageUrl: "/profile-image.jpg",
   coverImageUrl: "https://www.notion.so/images/page-cover/solid_yellow.png",
   introduction: [
-    "Kotlin·Spring Boot로 백엔드를 만드는 개발자입니다. IT 자산관리 솔루션 ZeroSet에서 변경 이력을 남기고 현재 상태의 무결성을 증명하는 Ledger 라이브러리(Current / Ledger / Sparse Merkle Tree)를 설계·구현했고, 밀리던 수집 큐의 원인 네 가지를 찾아 고쳐, 운영에 가까운 규모를 재현한 로컬 부하 측정에서 Ledger 쓰기가 함께 도는 조건의 처리량을 약 3배(45.3 → 136.6건/초)로 올렸습니다.",
-    "도서 검색·도서관 대출·온라인 가격 확인 서비스 다독다독(dadok.kr)을 혼자 만들어 운영합니다. 2026년 9월 기준 월 방문 약 8만 회에 제휴 수익이 나는 서비스이고, 외부 API 한도와 저장 장치 장애를 겪으며 전역 레이트 리미터와 호출 예산·감시 장치를 직접 붙였습니다.",
+    "Kotlin·Spring Boot로 백엔드를 만드는 개발자입니다. IT 자산관리 솔루션 ZeroSet에서 변경 이력을 남기고 현재 상태의 무결성을 증명하는 Ledger 라이브러리(Current / Ledger / Sparse Merkle Tree)를 설계·구현했습니다. 수집 큐가 밀리던 원인 네 가지를 찾아 고쳤고, 운영에 가까운 규모를 재현한 로컬 부하 측정에서 처리량이 약 3배(45.3 → 136.6건/초, Ledger 쓰기 동시 조건)로 올랐습니다.",
+    "도서 검색·도서관 대출·온라인 가격 확인 서비스 다독다독(dadok.kr)을 혼자 만들어 운영합니다. 2026년 9월 기준 월 방문이 약 8만 회이고 제휴 수익이 나는 서비스입니다. 외부 API 이용 제한과 저장 장치 장애를 겪으며 전역 레이트 리미터와 호출 예산·감시 장치를 직접 붙였습니다.",
     "문제를 만나면 재현부터 합니다. 추측 대신 로그·쿼리·부하 측정으로 원인을 좁히고, 고친 뒤에는 회귀 테스트와 문서로 같은 문제가 다시 나오지 않게 남깁니다.",
   ],
   contactLinks: [
@@ -243,9 +243,9 @@ const basePortfolioData: PortfolioData = {
       role: "Backend Developer",
       period: "2025.12 ~ 2026.11",
       description: [
-        "IT 자산관리 솔루션 ZeroSet 백엔드 — 멀티 레포 MSA를 모노레포·'실용주의 헥사고날' 구조로 전환 (outbound Port 68개 분리)",
+        "IT 자산관리 솔루션 ZeroSet 백엔드 — 멀티 레포 MSA를 모노레포·'실용주의 헥사고날' 구조로 전환",
         "변경 이력 보존·현재 상태 무결성 증명 라이브러리(Current / Ledger / Sparse Merkle Tree)를 설계·구현해 4개 서비스·7개 도메인에 적용",
-        "수집 큐 적체는 로컬 부하 재현으로, MongoDB WriteConflict·알림 약 4,970건 중복은 재현 시나리오 테스트로 원인을 규명하고 회귀 고정",
+        "수집 큐 적체는 로컬 부하 재현으로, MongoDB WriteConflict·알림 약 4,970건 중복은 재현 시나리오 테스트로 원인을 규명하고 회귀 테스트로 남김",
       ],
     },
     {
@@ -253,7 +253,7 @@ const basePortfolioData: PortfolioData = {
       role: "Backend, Frontend Developer",
       period: "2024.05 ~ 2025.10",
       description: [
-        "OTT 구독권 커머스 '아임오티티' 풀스택 단독 개발·운영 — 운영 매출 약 1.2억 원, 네이버 주문 자동 접수·메일 발송으로 수작업 응대 제거",
+        "OTT 구독권 커머스 '아임오티티' 풀스택 단독 개발·운영 — 서비스 매출 약 1.2억 원 처리",
         "타로 상담 플랫폼 '타로픽' 백엔드 단독 설계·구현 — PG 결제(포트원·KG이니시스), WebSocket 실시간 상태, OAuth2 인증",
       ],
     },
@@ -276,8 +276,8 @@ const basePortfolioData: PortfolioData = {
   workProjects: [
     {
       id: "zeroset",
-      name: "제로셋(ZeroSet) 2.0 — IT 자산통합 관리 솔루션",
-      shortDescription: "Ledger 기반 무결성·감사 구조로 재설계한 IT 자산통합 관리 솔루션(MSA)",
+      name: "제로셋(ZeroSet) 2.0 — IT 자산관리 솔루션",
+      shortDescription: "Ledger 기반 무결성·감사 구조로 재설계한 IT 자산관리 솔루션(MSA)",
       type: "work",
       featured: true,
       category: "company",
@@ -293,7 +293,7 @@ const basePortfolioData: PortfolioData = {
         "멀티 레포 MSA를 모노레포·'실용주의 헥사고날' 구조로 전환 — outbound Port 68개로 의존 방향 역전, SW 자산 모듈 회귀 테스트 59건 통과",
       ],
       overview:
-        "제론소프트엔의 IT 자산통합 관리 자동화 솔루션 '제로셋'의 안정화 및 고도화 프로젝트입니다. 에이전트가 수집한 PC·모니터·프린터 등 물리 자산과 소프트웨어 자산을 실시간으로 관리하며, 데이터 오류 발생 시 복구가 불가능하던 기존 구조를 현재값(Current) + append-only 변경 이력(Ledger) 기반의 감사(Audit) 구조로 재설계했습니다. 기존 멀티 레포 MSA를 멀티모듈 단일 레포로 재구성하고, 변경 이력을 남기면서 현재 상태의 위·변조를 검출할 수 있게 하는 Ledger 시스템(Sparse Merkle Tree 무결성 증명)을 직접 설계·구현했습니다.",
+        "제론소프트엔의 IT 자산관리 솔루션 '제로셋'의 안정화 및 고도화 프로젝트입니다. 에이전트가 수집한 PC·모니터·프린터 등 물리 자산과 소프트웨어 자산을 실시간으로 관리하며, 데이터 오류 발생 시 복구가 불가능하던 기존 구조를 현재값(Current) + append-only 변경 이력(Ledger) 기반의 감사(Audit) 구조로 재설계했습니다. 기존 멀티 레포 MSA를 멀티모듈 단일 레포로 재구성하고, 변경 이력을 남기면서 현재 상태의 위·변조를 검출할 수 있게 하는 Ledger 시스템(Sparse Merkle Tree 무결성 증명)을 직접 설계·구현했습니다.",
       techStack: [
         "Kotlin",
         "Spring Boot",
@@ -457,34 +457,34 @@ const basePortfolioData: PortfolioData = {
           title: "수집 큐 적체 재현·원인 수정 (2026.10, 로컬 검증)",
           items: [
             "운영에서만 큐가 밀리던 문제를, 로컬에 MongoDB 레플리카셋 + RabbitMQ를 띄우고 운영에 가까운 규모(PC 약 5천 대, 변경 이력 약 47만 건)로 재현해 원인을 네 가지로 분리",
-            "① 이미 분리된 주변장치까지 매번 재전송 ② 큐 2개를 리스너 스레드 1개가 처리하고 메시지 1건에 DB를 8~9번 왕복 ③ 원장 인덱스가 트랜잭션 안에서 만들어지다 실패해 쓰기마다 풀스캔 ④ 다시 해도 처리할 수 없는 메시지까지 무조건 requeue",
+            "① 이미 PC에서 분리된 주변장치까지 매번 재전송 ② 큐 2개를 리스너 스레드 1개가 처리하고 메시지 1건에 DB를 8~9번 왕복 ③ 원장(Ledger) 인덱스가 트랜잭션 안에서 만들어지다 실패해 쓰기마다 풀스캔 ④ 다시 해도 처리할 수 없는 메시지까지 무조건 requeue",
             "재전송 조건 추가, 리스너 분리와 중복 조회 제거, 인덱스를 서비스 시작 시 트랜잭션 밖에서 생성, 재시도해도 안 될 실패는 내용을 로그에 남기고 버리도록 수정",
-            "수정 전·후 jar를 같은 데이터로 번갈아 띄워 비교(로컬): 한 바퀴 전송량 30,790 → 13,289건, 메시지 1건당 DB 명령 8.45 → 3.52회, 처리량은 주변장치 큐만 비울 때 약 73 → 134건/초·원장(Ledger) 쓰기가 섞이면 45.3 → 136.6건/초, 처리 불가 메시지 1건의 재전달 초당 1,046회 → 0",
+            "수정 전·후 jar를 같은 데이터로 번갈아 띄워 비교(로컬): 전체 PC가 한 차례 보내는 주변장치 메시지 30,790 → 13,289건, 메시지 1건당 DB 명령 8.45 → 3.52회, 처리량은 주변장치 큐만 비울 때 약 73 → 134건/초·Ledger 쓰기가 동시에 돌 때 45.3 → 136.6건/초, 처리 불가 메시지 1건의 재전달 초당 1,046회 → 0",
           ],
         },
         {
           title: "MongoDB WriteConflict·트랜잭션 수명 초과 원인 규명·수정 (2026.09)",
           items: [
             "반복되던 WriteConflict의 원인을 'SMT root 갱신이 호출자 트랜잭션 안에서 tenant당 1건뿐인 루트 문서를 쓰는 구조'로 규명 — SMT flush를 afterCommit으로 옮기고 쓰기 서비스에 자체 트랜잭션(TransactionTemplate) 도입",
-            "SW 설치 알림이 약 4,970건 중복 생성된 장애 추적 — legacy 필드 호환용 $or 조회가 인덱스를 못 타 SW 600개 목록 트랜잭션이 MongoDB 수명 60초를 넘겨 롤백·requeue를 반복했고, 알림이 저장보다 먼저 나가 롤백 때마다 알림만 남던 구조",
+            "SW 설치 알림이 약 4,970건 중복 생성된 장애 추적 — legacy 필드 호환용 $or 조회가 인덱스를 못 타 SW가 많은 PC의 목록 트랜잭션이 MongoDB 트랜잭션 수명 제한(기본 60초)을 넘겨 롤백·requeue를 반복했고, 알림이 저장보다 먼저 나가 롤백 때마다 알림만 남던 구조",
             "조회 조건을 인덱스 적중 형태로 바꾸고 알림을 저장 뒤 발송으로 이동, 그룹 계층마다 나가던 알림을 에이전트 그룹 1건으로 정리",
-            "Testcontainers MongoDB 레플리카셋 위에서 실제 서비스 빈을 띄운 시나리오 테스트로 회귀 고정 — 2스레드 동시 처리 시 current 160건·SMT root hash 일치, 풀스캔 횟수 검증",
+            "Testcontainers MongoDB 레플리카셋 위에서 실제 서비스 빈을 띄운 시나리오 테스트를 회귀 테스트로 추가 — 2스레드 동시 처리 시 current 160건·SMT root hash 일치, 풀스캔 횟수 검증",
             "수정 버전은 2026.09 운영 배포 차트에 반영",
           ],
         },
       ],
       achievements: [
-        "운영에 가까운 규모를 재현한 로컬 부하 측정에서 수집 큐 처리량 45.3 → 136.6건/초(Ledger 쓰기 동시 조건), 메시지 1건당 DB 명령 8.45 → 3.52회로 개선",
-        "MongoDB WriteConflict, 트랜잭션 수명(60초) 초과, 알림 약 4,970건 중복의 원인을 규명하고 Testcontainers 시나리오 테스트로 회귀 고정",
+        "운영에 가까운 규모를 재현한 로컬 부하 측정에서 수집 큐 처리량 45.3 → 136.6건/초 (Ledger 쓰기 동시 조건), 메시지 1건당 DB 명령 8.45 → 3.52회로 개선",
+        "MongoDB WriteConflict, 트랜잭션 수명(60초) 초과, 알림 약 4,970건 중복의 원인을 규명하고 Testcontainers 시나리오 테스트를 회귀 테스트로 추가",
         "Spring Boot 2.7 → 3.5, Kotlin 1.9 → 2.3 단계적 업그레이드를 운영 배포까지 완료",
-        "복구 불가·정합성 오류가 있던 기존 구조를 Current + Ledger + SMT 기반으로, 현재 상태의 위·변조를 검출할 수 있는 감사 구조로 재설계",
+        "복구가 불가능하고 정합성 오류가 나던 기존 구조를, 현재 상태의 위·변조를 검출할 수 있는 Current + Ledger + SMT 기반 감사 구조로 재설계",
         "Ledger 무결성 검증 로직을 공통 라이브러리 모듈(zeron-ledger)로 구현해 4개 서비스·7개 도메인에 적용 (독립 멀티모듈 라이브러리화는 스캐폴드 단계)",
         "SMT 갱신을 전체 재계산에서 변경 경로만 다시 계산하는 증분 방식 + 버퍼링으로 바꿔 SMT 노드 쓰기를 트랜잭션당 bulk 1회로 축소 (코드 구조 기준)",
         "운영 메타데이터만 바뀌는 무의미한 Ledger version 증가를 차단하고, Current 조회 miss 때 strict insert 대신 resync 경로를 타게 해 중복 자산 생성을 방지",
         "Trie 매칭 메타 카탈로그로 감지 SW 자동 그룹화(dev 환경 1,470건 → 카탈로그 495개) 및 폰트 자산·라이선스 관리 기능 신규 도입",
         "고객사 요구사항인 PC 그룹 동기화를 스프린트 내 설계·구현해 운영 배포 차트에 반영(릴리스 후보 버전), 내부망 지도·동적 리포트는 구현까지 완료(운영 미반영)",
         "레거시 서비스를 운영하면서 신규 모듈을 병행 개발해 교체 — Port/Adapter 분리 과정에서는 기존 GraphQL·REST 요청/응답 필드를 유지",
-        "저장 구조 설계안 4종 비교와 자료구조 비교(Merkle Tree·SMT·Hitchhiker Tree) 문서로 저장 구조·SMT 채택 근거를 정리 — 2026.03 설계안 비교 → 04 구현 → 05 첫 릴리스 태그",
+        "저장 구조 설계안 4종 비교와 자료구조 비교(Merkle Tree·SMT·Hitchhiker Tree) 문서로 저장 구조·SMT 채택 근거를 정리 — 2026.03 설계안 비교 → 2026.04 구현 → 2026.05 첫 릴리스 태그",
       ],
       tags: ["Kotlin", "Spring Boot", "MSA", "MongoDB", "Ledger", "Merkle Tree", "RabbitMQ", "GraphQL"],
     },
@@ -579,7 +579,7 @@ const basePortfolioData: PortfolioData = {
             "실시간 상담사 목록 표시 및 필터링 기능 (신규순 등)",
             "상담사 상태 (상담 가능/불가능) 표시",
           ],
-          imageUrl: "/taropick-counselor-list.png",
+          imageUrl: "/taropick-counselor-list-v2.png",
         },
         {
           title: "상담사 프로필 및 후기 기능 개발",
@@ -627,7 +627,7 @@ const basePortfolioData: PortfolioData = {
     {
       id: "imott",
       name: "아임오티티(IMOTT)",
-      shortDescription: "OTT 구독권 할인 판매 커머스 (풀스택 단독) · 운영 매출 약 1.2억 원",
+      shortDescription: "OTT 구독권 할인 판매 커머스 · 서비스 매출 약 1.2억 원 처리",
       type: "work",
       featured: true,
       category: "freelance",
@@ -666,7 +666,7 @@ const basePortfolioData: PortfolioData = {
         {
           title: "직원 페이지 개발",
           items: ["일일 재고 목표 및 등록 현황 확인", "기간별 커미션 조회", "총 등록 재고 및 재결제 재고 확인"],
-          imageUrl: "/imott-employee-dashboard.png",
+          imageUrl: "/imott-employee-dashboard-v2.png",
         },
         {
           title: "어드민 페이지 개발",
@@ -677,7 +677,7 @@ const basePortfolioData: PortfolioData = {
             "매출/매입가/커미션 등 그래프 시각화",
             "대시보드 바로가기 버튼",
           ],
-          imageUrl: "/imott-admin-dashboard.png",
+          imageUrl: "/imott-admin-dashboard-v2.png",
         },
         {
           title: "판매된 계정 대시보드 개발",
@@ -785,8 +785,8 @@ const basePortfolioData: PortfolioData = {
     },
     {
       id: "hura-pslte",
-      name: "(주)휴라 - PSLTE",
-      shortDescription: "실시간 LTE 신호 탐지 서비스",
+      name: "(주)휴라 - PS-LTE",
+      shortDescription: "실시간 PS-LTE 신호 탐지 서비스",
       type: "work",
       featured: true,
       category: "company",
@@ -799,7 +799,7 @@ const basePortfolioData: PortfolioData = {
       teamComposition: ["프론트엔드 2명", "백엔드 1명 (본인)", "Python 개발(AI) 1명"],
       tasks: [
         {
-          title: "PSLTE 코드 개발",
+          title: "PS-LTE 코드 개발",
           items: [
             "gRPC Stream 연결을 통한 실시간 데이터 처리",
             "Rust-Python 연동 모듈 작성 (알고리즘 Python 처리, 데이터 Rust 전송)",
@@ -831,7 +831,7 @@ const basePortfolioData: PortfolioData = {
         },
       ],
       achievements: [
-        "실시간 데이터 전송 지연 0.1초 이내 달성",
+        "데이터 전송 주기를 1초 → 0.1초로 단축",
         "CPU 사용률 20% 이하 최적화 성공",
         "부팅 후 1분 이내 전체 서비스 자동 활성화 구현",
       ],
@@ -849,9 +849,9 @@ const basePortfolioData: PortfolioData = {
       imageUrl: "/dadok/home.jpg",
       imageFit: "cover",
       highlights: [
-        "월 방문 약 8만 회·페이지뷰 약 13만 (2026.09, Cloudflare Web Analytics·봇 필터 적용) — 유입의 84%가 네이버 검색, 제휴 수익 발생",
+        "월 방문 약 8만 회·페이지뷰 약 13만 회 (2026.09, Cloudflare Web Analytics·봇 필터 적용) — 유입의 84%가 네이버 검색, 제휴 수익 발생",
         "외부 API 이용 제한(36시간)을 겪은 뒤 Durable Object 전역 레이트 리미터를 fail-closed로 설계·도입",
-        "저장 장치 언마운트 장애의 감지 시간을 6일 → 24시간 → 1시간으로 단축 (센티넬·기동 가드·매시 점검)",
+        "저장 장치 언마운트 장애의 감지 시간을 약 6일 → 24시간 → 1시간으로 단축 (센티넬·기동 가드·매시 점검)",
       ],
       tags: ["Kotlin", "Spring Boot", "MongoDB", "Next.js", "Cloudflare Workers", "Durable Objects"],
       period: "2026.05 ~ 운영 중",
@@ -877,9 +877,9 @@ const basePortfolioData: PortfolioData = {
         {
           title: "아키텍처 — Cloudflare 엣지 + 집 미니PC 백엔드",
           items: [
-            "브라우저 → Web Worker(Next.js SSR/ISR) → API Worker(시크릿·CORS·엣지 캐시) → Cloudflare Tunnel → 미니PC의 Spring Boot·MongoDB 순서로 흐르는 구조. 외부 API 키는 브라우저에 두지 않고 전부 서버 쪽에서만 사용",
-            "책 상세 약 30만 페이지를 ISR(7일)로 서빙하고, 표지 약 29만 장과 도서관 정보를 미니PC 디스크에 누적해 외부 의존도를 줄임",
-            "Worker → 미니PC 왕복이 2~3초 걸리던 원인을 '요청마다 새 연결을 맺는 비용'으로 계측(서버 내부 처리는 약 5ms)하고 Cloudflare Tunnel로 전환",
+            "브라우저 → 프론트 Worker(Cloudflare Workers에서 도는 Next.js SSR/ISR) → API Worker(API 게이트웨이: 시크릿·CORS·엣지 캐시) → Cloudflare Tunnel → 미니PC의 Spring Boot·MongoDB 순서로 흐르는 구조. 외부 API 키는 브라우저에 두지 않고 전부 서버 쪽에서만 사용",
+            "책 상세 약 31만 페이지를 ISR(7일)로 서빙하고, 표지 약 29만 장과 도서관 정보를 미니PC 디스크에 누적해 외부 의존도를 줄임",
+            "Worker → 미니PC 왕복이 2~3초 걸리던 원인이 '요청마다 새 연결을 맺는 비용'임을 계측으로 확인(서버 내부 처리는 약 5ms)하고 Cloudflare Tunnel로 전환",
           ],
           imageUrl: "/dadok/architecture.svg",
         },
@@ -889,7 +889,7 @@ const basePortfolioData: PortfolioData = {
             "쿠팡 파트너스 검색 API가 '과도한 호출'로 36시간 이용 제한 — 그동안 가격 표시가 전부 폴백 링크로 떨어짐",
             "원인 분석: 엣지 위치마다 Worker가 따로 돌아 전역 호출 수를 아무도 몰랐고, 호출이 샐 수 있는 경로(JS를 실행하는 크롤러, 저장 장치 장애 때의 fail-open)를 코드와 로그에서 찾음. 업스트림 호출 수를 측정한 적이 없어 어느 경로가 결정적이었는지는 확정하지 못했고, 그 점이 근본 문제 — 그래서 원인이 무엇이든 막히는 전역 상한부터 둠",
             "Durable Object 단일 인스턴스로 전역 상한(분당 30·초당 8·시간당 1,000)을 두고, 리미터가 고장 나면 호출하지 않는 fail-closed로 설계 — 하루치 수수료 손실보다 재제한이 더 비싸다는 판단",
-            "경고 문구를 등급으로 분류해 정지 시간을 5분·1시간·24시간·수동 해제로 나누고, 크롤러 요청 즉답·같은 키워드 동시 요청 합치기·서명 불일치(401) 버그 수정으로 낭비 호출 제거",
+            "경고 문구를 등급으로 분류해 정지 시간을 5분·1시간·24시간·수동 해제로 나누고, 크롤러 요청 즉답·같은 키워드 동시 요청 합치기(isolate 단위)·서명 불일치(401) 버그 수정으로 낭비 호출 제거",
             "쿠팡 실호출 없이 도는 테스트 하네스 20케이스 작성, 호출 1건마다 로그를 남겨 처음으로 호출량을 실측할 수 있게 함",
           ],
         },
@@ -897,15 +897,16 @@ const basePortfolioData: PortfolioData = {
           title: "하루 30,000회 호출 예산 설계 (도서관 정보나루 API)",
           items: [
             "하루 30,000회·지정 IP에서만 쓸 수 있는 공공 API — 매일 돌던 전체 크롤(약 22,800회, 한도의 76%)을 주 1회로 줄이고 평일은 신간만 수집",
-            "호출 수를 MongoDB에 주기 저장해 재시작해도 0으로 돌아가지 않게 하고, 소비처별 차단선(줄거리 보강 60%·대출 알림 85%·소장 조회 90%·전체 100%)을 두어 검색·상세 같은 핵심 호출을 끝까지 보존",
-            "이틀 연속 울린 한도 80% 경보의 원인이 JS를 실행하는 봇의 상세·키워드 호출임을 확인 — Worker의 크롤러 게이트로 막고 보강 작업 상한을 낮춰 일 사용량을 한도의 19~23%로 내림 (2026.09.23~24 실측). 이후 다시 늘어난 봇 트래픽은 WAF 규칙으로 차단 — WAF·캐시 수정이 반영된 뒤 Worker 경유 상세 호출은 하루 약 5,600회(09.28~10.01 평균) → 약 2,100~3,000회(10.13~15)",
+            "호출 수를 MongoDB에 주기 저장해 재시작해도 0으로 돌아가지 않게 하고, 소비처별 차단선(줄거리 보강 60%·대출 알림 85%·소장 조회 90%·전체 100%)을 두어 검색·상세 같은 핵심 호출이 마지막까지 남도록 설계",
+            "이틀 연속 울린 한도 80% 경보의 원인이 JS를 실행하는 봇의 상세·키워드 호출임을 확인 — Worker의 크롤러 게이트로 막고 보강 작업 상한을 낮춰 일 사용량을 한도의 19~23%로 내림 (2026.09.23~24 실측)",
+            "이후 다시 늘어난 봇 트래픽은 WAF 규칙으로 차단 — WAF·캐시 수정이 반영된 뒤 Worker 경유 상세 호출은 하루 약 5,600회 (2026.09.28~10.01 평균) → 약 2,100~3,000회 (2026.10.13~15)",
           ],
         },
         {
           title: "저장 장치 장애와 단계별 가드",
           items: [
-            "외장 SSD가 USB 순간 끊김으로 언마운트된 상태에서 컨테이너가 재시작되면 내장 디스크의 옛 사본 DB로 붙는 장애 — 한 번은 6일 동안 옛 데이터로 운영된 뒤에야 발견",
-            "센티넬 파일, MongoDB 마커 문서, 기동 가드(SSD가 아니면 DB 기동 거부), 매시 점검 메일을 단계적으로 추가 — 감지 시간 6일 → 24시간 → 1시간, 다음 같은 유형의 장애(2026.09)에서는 사본 DB 운영 없이 수 분 만에 복구",
+            "외장 SSD가 USB 순간 끊김으로 언마운트된 상태에서 컨테이너가 재시작되면 내장 디스크의 옛 사본 DB로 붙는 장애 — 한 번은 약 6일 동안 옛 데이터로 운영된 뒤에야 발견",
+            "센티넬 파일, MongoDB 마커 문서, 기동 가드(SSD가 아니면 DB 기동 거부), 매시 점검 메일을 단계적으로 추가 — 감지 시간 약 6일 → 24시간 → 1시간, 그 뒤 같은 유형의 장애(2026.09)에서는 사본 DB 운영 없이 수 분 만에 복구",
             "'옛 사본으로 계속 서비스'보다 '잠깐의 다운타임'이 낫다고 판단해 기동 거부를 선택",
             "남은 과제: I/O가 멈추는 형태의 장애에서는 내부 가드가 침묵했음 — 외부 헬스체크와 하드웨어 교체가 다음 단계",
           ],
@@ -931,7 +932,7 @@ const basePortfolioData: PortfolioData = {
           title: "개발 방식 — AI 코딩 도구를 규칙으로 통제",
           items: [
             "설계와 운영 판단은 직접 하고, 구현과 리뷰에는 Claude Code를 적극 활용",
-            "버그는 실패하는 재현을 먼저 만든 뒤 고치고, '완료'를 말하기 전에 증명 명령을 다시 돌려 결과를 확인하는 완료 게이트(공개된 AI 작업 규칙 4종을 이 레포에 맞게 줄여 2026.10 도입)와 변경마다 문서를 함께 고치는 규칙을 레포 문서로 두고 적용",
+            "버그는 실패하는 재현을 먼저 만든 뒤 고치고, '완료'를 말하기 전에 증명 명령을 다시 돌려 결과를 확인하는 완료 게이트(공개된 AI 작업 규칙 4종을 다독다독 레포에 맞게 줄여 2026.10 도입)와 변경마다 문서를 함께 고치는 규칙을 레포 문서로 두고 적용",
             "프론트 95개·API Worker 28개·백엔드 88개 테스트(2026.10 기준), 2026.05~10 사이 PR 368건 머지",
           ],
         },
@@ -942,8 +943,8 @@ const basePortfolioData: PortfolioData = {
         },
       ],
       achievements: [
-        "2026.09 기준 월 방문 약 8만 회·페이지뷰 약 13만(Cloudflare Web Analytics·봇 필터 적용), 네이버 검색 클릭 하루 약 2천 회, 2026.09 이후 월 20만~30만 원대 제휴 수익",
-        "네이버에 약 21만 페이지 색인(2026.09, 사이트맵 약 32만 URL), 2회 이상 출석한 사용자 약 3,700명 (2026.10 초)",
+        "2026.09 기준 월 방문 약 8만 회·페이지뷰 약 13만 회 (Cloudflare Web Analytics·봇 필터 적용), 네이버 검색 클릭 하루 약 2천 회, 2026.09 이후 월 20만~30만 원대 제휴 수익",
+        "네이버에 약 21만 페이지 색인 (2026.09, 사이트맵 약 32만 URL), 2회 이상 출석한 사용자 약 3,700명 (2026.10 초)",
         "외부 API 이용 제한과 저장 장치 장애를 겪을 때마다 원인 기록 → 가드 → 테스트로 남겨 같은 장애의 감지·복구 시간을 단축",
         "프론트·API 게이트웨이·백엔드·인프라를 혼자 운영하며 2026.05~10 사이 PR 368건 머지",
       ],
@@ -951,7 +952,7 @@ const basePortfolioData: PortfolioData = {
     {
       id: "devdeck",
       name: "DevDeck",
-      shortDescription: "일정·음악·Git를 터미널 한 곳에서 처리하는 개발자용 CLI · npm 1,000+ 다운로드",
+      shortDescription: "일정·음악·Git을 터미널 한 곳에서 처리하는 개발자용 CLI · npm 1,000+ 다운로드",
       type: "personal",
       featured: true,
       icon: "🎴",
@@ -1164,7 +1165,7 @@ const basePortfolioData: PortfolioData = {
         {
           title: "Chrome 확장 프로그램 연동",
           items: ["브라우저 사이드바 형태로 UI 제공", "현재 웹페이지 컨텍스트 활용 (스크린샷 등)"],
-          imageUrl: "/ziti-chrome-extension.png",
+          imageUrl: "/ziti-chrome-extension-v2.png",
         },
         { title: "실시간 보이스 채팅 기능", items: ["음성 입력을 통한 AI 질의", "음성 답변 STT/TTS 연동 (예정)"] },
       ],
@@ -1418,7 +1419,7 @@ const basePortfolioData: PortfolioData = {
   ],
   flagshipIds: ["zeroset", "dadok", "imott", "devdeck"],
   education: [
-    { institution: "한양사이버대학교", degree: "응용소프트웨어공학과", period: "2024.02 ~ 현재", status: "재학중" },
+    { institution: "한양사이버대학교", degree: "응용소프트웨어공학과", period: "2024.02 ~ 현재", status: "재학 중" },
     { institution: "대덕SW마이스터고", degree: "소프트웨어개발학과", period: "2020.03 ~ 2024.01.12", status: "졸업" },
   ],
   awards: [{ name: "앱잼 장려상", date: "2022.12.17", project: "MBOOK" }],

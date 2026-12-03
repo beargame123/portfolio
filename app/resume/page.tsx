@@ -96,7 +96,7 @@ export default function ResumePage() {
                       {exp.department ? ` · ${exp.department}` : ""}
                     </span>
                   </p>
-                  <p className="shrink-0 font-mono text-[11px] tabular-nums text-slate-500">{exp.period}</p>
+                  <p className="shrink-0 text-[11px] tabular-nums text-slate-500">{exp.period}</p>
                 </div>
                 {exp.description && (
                   <ul className={`mt-1 ${bullet}`}>
@@ -119,7 +119,7 @@ export default function ResumePage() {
                 <div key={p.id} className="break-inside-avoid">
                   <div className="flex items-baseline justify-between gap-4">
                     <p className="font-semibold text-slate-900">{p.name}</p>
-                    <p className="shrink-0 font-mono text-[11px] tabular-nums text-slate-500">{p.period}</p>
+                    <p className="shrink-0 text-[11px] tabular-nums text-slate-500">{p.period}</p>
                   </div>
                   <p className="text-slate-600">
                     {p.shortDescription}
@@ -167,7 +167,7 @@ export default function ResumePage() {
                   <span className="font-semibold text-slate-900">{edu.institution}</span> {edu.degree}
                   {edu.status ? ` (${edu.status})` : ""}
                 </span>
-                <span className="shrink-0 font-mono text-[11px] tabular-nums text-slate-500">{edu.period}</span>
+                <span className="shrink-0 text-[11px] tabular-nums text-slate-500">{edu.period}</span>
               </li>
             ))}
             <li>
@@ -185,7 +185,7 @@ export default function ResumePage() {
         </section>
 
         <p className="mt-6 text-[11px] text-slate-500">
-          프로젝트별 상세(문제·원인·조치·수치)는 {bare(portfolioData.siteUrl)} 에 있습니다.
+          프로젝트별 상세(문제·원인·조치·수치): {bare(portfolioData.siteUrl)}
         </p>
       </div>
     </div>

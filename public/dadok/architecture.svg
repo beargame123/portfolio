@@ -44,7 +44,7 @@
   <text x="560" y="270" class="gl">CLOUDFLARE EDGE</text>
 
   <rect class="box" x="70" y="300" width="400" height="240" rx="14"/>
-  <text x="96" y="344" class="h">Web Worker</text>
+  <text x="96" y="344" class="h">Frontend Worker</text>
   <text x="96" y="380" class="s">Next.js 16 (OpenNext)</text>
   <text x="96" y="412" class="s">SSR + ISR: book 7d · author 1d</text>
   <text x="96" y="444" class="s">R2 incremental cache</text>

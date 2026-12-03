@@ -28,7 +28,7 @@ export function ImagePreviewDialog({
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="max-w-4xl">
+      <DialogContent className="max-w-4xl" aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle>{altText}</DialogTitle>
         </DialogHeader>
@@ -52,13 +52,16 @@ export function ImagePreviewDialog({
             <CarouselNext />
           </Carousel>
         ) : (
-          <div className="relative h-[80vh]">
-            <Image
-              src={imageUrl}
-              alt={altText}
-              layout="fill"
-              objectFit="contain"
-            />
+          <div className="overflow-auto">
+            {/* 다이어그램(SVG)은 좁은 화면에서도 글자가 읽히게 최소 폭을 두고 가로로 스크롤한다 */}
+            <div className={`relative h-[80vh] ${imageUrl.endsWith(".svg") ? "min-w-[840px]" : ""}`}>
+              <Image
+                src={imageUrl}
+                alt={altText}
+                layout="fill"
+                objectFit="contain"
+              />
+            </div>
           </div>
         )}
       </DialogContent>

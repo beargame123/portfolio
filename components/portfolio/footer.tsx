@@ -12,7 +12,7 @@ export function Footer() {
             href={email.url}
             className="font-medium text-slate-800 underline-offset-2 transition-colors hover:text-amber-600 hover:underline dark:text-slate-200 dark:hover:text-amber-400"
           >
-            이메일로 연락주세요
+            이메일로 연락 주세요
           </a>
         )}
         . 이력서는{" "}

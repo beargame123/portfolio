@@ -34,7 +34,7 @@ export function Sidebar() {
   }, [])
 
   return (
-    <header className="mb-14 lg:sticky lg:top-0 lg:mb-0 lg:flex lg:flex-col lg:py-24">
+    <header className="mb-14 lg:sticky lg:top-0 lg:mb-0 lg:flex lg:max-h-screen lg:flex-col lg:self-start lg:overflow-y-auto lg:py-24">
       <div>
         <Image
           src={portfolioData.profileImageUrl || "/placeholder.svg"}

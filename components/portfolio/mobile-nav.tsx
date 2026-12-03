@@ -29,6 +29,7 @@ export function MobileNav() {
       </SheetTrigger>
       <SheetContent
         side="right"
+        aria-describedby={undefined}
         className="w-64 border-black/10 bg-white dark:border-white/10 dark:bg-[#0a0f1c]"
       >
         <SheetTitle className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
