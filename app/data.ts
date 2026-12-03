@@ -588,17 +588,17 @@ const basePortfolioData: PortfolioData = {
             "사용자 후기 작성 및 조회 기능",
             "실시간 페이지 조회수 표시",
           ],
-          imageUrl: "/taropick-counselor-profile.png",
+          imageUrl: "/taropick-counselor-profile-v2.png",
         },
         {
           title: "사용자 인증 및 결제 시스템 개발",
           items: ["OAuth를 통한 SNS 로그인 기능", "사용자 정보 관리 (포인트, 연락처)", "상담 요금제 선택 기능"],
-          imageUrl: "/taropick-payment-selection.png",
+          imageUrl: "/taropick-payment-selection-v2.png",
         },
         {
           title: "결제 모듈 연동 (KG이니시스)",
           items: ["포트원 API를 활용한 KG이니시스 결제창 연동", "결제 성공/실패 로직 처리 및 사용자 알림"],
-          imageUrl: "/taropick-payment-gateway.png",
+          imageUrl: "/taropick-payment-gateway-v2.png",
         },
         {
           title: "실시간 기능 및 백엔드 핵심 로직 개발",
@@ -682,7 +682,7 @@ const basePortfolioData: PortfolioData = {
         {
           title: "판매된 계정 대시보드 개발",
           items: ["판매 계정 리스트 조회", "다국어 지원 (한국어/영어)"],
-          imageUrl: "/imott-sold-accounts.png",
+          imageUrl: "/imott-sold-accounts-v2.png",
         },
         { title: "Thymeleaf를 이용한 프론트엔드 개발", items: ["단일 프로젝트 내 프론트엔드 구현"] },
         {
@@ -700,7 +700,7 @@ const basePortfolioData: PortfolioData = {
       tags: ["Java", "Spring Boot", "Thymeleaf", "AWS"],
     },
     {
-      id: "oheung",
+      id: "cert-exam",
       name: "(주)오O 자격진흥원",
       shortDescription: "자격증 발급 및 온라인 시험 서비스",
       type: "work",
@@ -708,7 +708,7 @@ const basePortfolioData: PortfolioData = {
       icon: "📜",
       period: "2024.08 ~ 2024.11",
       role: "풀스택 개발",
-      imageUrl: "/oheung-subject-management.png",
+      imageUrl: "/cert-exam-subject-management.png",
       overview:
         "자격증 발급 및 온라인 시험을 제공하는 서비스입니다. OAuth 로그인, 자동 알림, 결제 시스템을 구축했습니다.",
       techStack: [
@@ -726,7 +726,7 @@ const basePortfolioData: PortfolioData = {
         {
           title: "OAuth 기반 사용자 인증",
           items: ["Kakao, Google OAuth 연동 회원가입 및 인증 구현", "사용자 요청 기반 필터 및 정렬 기능"],
-          imageUrl: "/oheung-kakao-login.png",
+          imageUrl: "/cert-exam-kakao-login.png",
         },
         {
           title: "카카오톡 메시지 자동 전송 기능 구현",
@@ -735,17 +735,17 @@ const basePortfolioData: PortfolioData = {
             "시험 접수, 결과(합격/불합격 등) 자동 메시지 전송",
             "메시지 포맷 및 전송 조건 커스터마이징",
           ],
-          imageUrl: "/oheung-kakaotalk-notifications.png",
+          imageUrl: "/cert-exam-kakaotalk-notifications.png",
         },
         {
           title: "결제 시스템 연동 (KG이니시스)",
           items: ["포트원 API를 통한 KG이니시스 결제 시스템 구축", "결제 성공/실패 페이지 처리 및 알림"],
-          imageUrl: "/oheung-payment-gateway.png",
+          imageUrl: "/cert-exam-payment-gateway.png",
         },
         {
           title: "과목 및 시험 관리 기능 개발 (Thymeleaf 기반)",
           items: ["과목/시험 CRUD 기능 및 UI 구성 (관리자)", "Thymeleaf 템플릿 활용 관리자/사용자 페이지 동적 구성"],
-          imageUrl: "/oheung-subject-management.png",
+          imageUrl: "/cert-exam-subject-management.png",
         },
       ],
       achievements: [
@@ -1293,7 +1293,7 @@ const basePortfolioData: PortfolioData = {
         {
           title: "Swagger API 문서화",
           items: ["이미지 관련 부분을 제외한 API 명세 대부분 직접 작성 및 관리"],
-          imageUrl: "/deconhub-swagger-main.png",
+          imageUrl: "/deconhub-swagger-main-v2.png",
         },
       ],
       achievements: [
@@ -1490,7 +1490,7 @@ export const portfolioData: PortfolioData = {
               "댓글, 대댓글, 대대댓글 기능 구현",
               "좋아요 및 신고 기능 연동",
             ],
-            imageUrl: "/haru-kkeut-db-comments.png",
+            imageUrl: "/haru-kkeut-db-comments-v2.png",
           },
           {
             title: "주요 기능 및 어드민 페이지 개발",
@@ -1553,12 +1553,12 @@ export const portfolioData: PortfolioData = {
               "자체 이메일/비밀번호 기반 로그인 및 회원가입 기능 개발",
               "JWT를 이용한 인증 토큰 관리",
             ],
-            imageUrl: "/mm-project-api-docs.png",
+            imageUrl: "/mm-project-api-docs-v2.png",
           },
           {
             title: "마이페이지 기능 개발",
             items: ["사용자 정보 조회 및 수정 API 개발", "비밀번호 변경 API 개발"],
-            imageUrl: "/mm-project-api-docs.png",
+            imageUrl: "/mm-project-api-docs-v2.png",
           },
           {
             title: "멘토 목록 및 프로필 기능 (API 지원)",
