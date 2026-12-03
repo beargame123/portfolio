@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: '김호영 | Backend Developer',
   description:
-    'Kotlin·Spring 기반 백엔드 개발자 김호영의 포트폴리오. 제로셋(ZeroSet) Ledger 시스템, 하루의끝, 타로픽 등 프로젝트와 경력을 소개합니다.',
+    'Kotlin·Spring Boot 백엔드 개발자 김호영의 포트폴리오. IT 자산관리 솔루션 ZeroSet의 Ledger 시스템, 직접 운영하는 도서 서비스 다독다독(dadok.kr) 등 프로젝트와 경력을 소개합니다.',
   openGraph: {
     title: '김호영 | Backend Developer',
     description: 'Kotlin·Spring 기반 백엔드 개발자 김호영의 포트폴리오.',

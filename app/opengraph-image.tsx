@@ -55,7 +55,7 @@ export default function OgImage() {
           }}
         />
         <div style={{ display: "flex", color: "#475569", fontSize: 26, marginTop: 44 }}>
-          Kotlin · Spring · Rust · MSA · Ledger
+          Kotlin · Spring Boot · MongoDB · MSA · Ledger
         </div>
       </div>
     ),

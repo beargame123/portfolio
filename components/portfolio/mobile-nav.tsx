@@ -45,6 +45,13 @@ export function MobileNav() {
               {item.label}
             </Link>
           ))}
+          <Link
+            href="/resume"
+            onClick={() => setOpen(false)}
+            className="rounded-md px-3 py-2 text-sm font-medium text-amber-700 transition-colors hover:bg-black/[0.04] dark:text-amber-300 dark:hover:bg-white/[0.06]"
+          >
+            이력서
+          </Link>
         </nav>
       </SheetContent>
     </Sheet>

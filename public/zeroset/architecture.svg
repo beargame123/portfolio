@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="t d">
+  <title id="t">ZeroSet asset collection pipeline and ledger</title>
+  <desc id="d">Agents on PCs send collected data through RabbitMQ to a collect service, which forwards normalized changes to the asset services. Every write goes through a ledger library that keeps the current state, an append-only history, and a sparse Merkle tree on a MongoDB replica set.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .bg { fill: #0b1220; }
+      .group { fill: #111a2e; stroke: #263247; stroke-width: 2; }
+      .box { fill: #172238; stroke: #3b4a66; stroke-width: 2; }
+      .hot { fill: #23200f; stroke: #f59e0b; stroke-width: 2.5; }
+      .mq { fill: #0f1a2b; stroke: #3b4a66; stroke-width: 2; stroke-dasharray: 8 6; }
+      .gl { fill: #7c8aa5; font-size: 22px; font-weight: 600; letter-spacing: 2px; }
+      .t { fill: #f1f5f9; font-size: 34px; font-weight: 700; }
+      .h { fill: #f1f5f9; font-size: 30px; font-weight: 700; }
+      .s { fill: #a8b3c7; font-size: 22px; }
+      .a { fill: #fbbf24; font-size: 22px; font-weight: 600; }
+      .line { stroke: #94a3b8; stroke-width: 3; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1600" height="1000" rx="24"/>
+
+  <text x="50" y="74" class="t">ZeroSet — collection pipeline and ledger</text>
+  <text x="50" y="110" class="s">IT asset management · Kotlin · Spring Boot · MongoDB · RabbitMQ · GraphQL</text>
+
+  <!-- pipeline row -->
+  <rect class="box" x="50" y="170" width="250" height="150" rx="16"/>
+  <text x="175" y="232" text-anchor="middle" class="h">Agents</text>
+  <text x="175" y="268" text-anchor="middle" class="s">PC · monitor · SW</text>
+
+  <rect class="mq" x="370" y="190" width="190" height="110" rx="16"/>
+  <text x="465" y="240" text-anchor="middle" class="h">RabbitMQ</text>
+  <text x="465" y="272" text-anchor="middle" class="s">protobuf</text>
+
+  <rect class="box" x="630" y="170" width="290" height="150" rx="16"/>
+  <text x="775" y="232" text-anchor="middle" class="h">Collect service</text>
+  <text x="775" y="268" text-anchor="middle" class="s">parse · normalize · diff</text>
+
+  <rect class="mq" x="990" y="190" width="190" height="110" rx="16"/>
+  <text x="1085" y="240" text-anchor="middle" class="h">RabbitMQ</text>
+  <text x="1085" y="272" text-anchor="middle" class="s">manual ack</text>
+
+  <rect class="box" x="1250" y="170" width="300" height="150" rx="16"/>
+  <text x="1400" y="232" text-anchor="middle" class="h">Asset services</text>
+  <text x="1400" y="268" text-anchor="middle" class="s">tangible · software</text>
+
+  <path class="line" d="M300 245 H368" marker-end="url(#arrow)"/>
+  <path class="line" d="M560 245 H628" marker-end="url(#arrow)"/>
+  <path class="line" d="M920 245 H988" marker-end="url(#arrow)"/>
+  <path class="line" d="M1180 245 H1248" marker-end="url(#arrow)"/>
+  <path class="line" d="M1400 320 V418" marker-end="url(#arrow)"/>
+
+  <!-- ledger library -->
+  <rect class="group" x="50" y="420" width="1500" height="530" rx="22"/>
+  <text x="86" y="468" class="gl">LEDGER LIBRARY · ONE WRITE API FOR 4 SERVICES, 7 DOMAINS</text>
+
+  <rect class="box" x="86" y="500" width="440" height="250" rx="16"/>
+  <text x="114" y="554" class="h">Current</text>
+  <text x="114" y="596" class="s">latest state per asset</text>
+  <text x="114" y="630" class="s">indexed read path</text>
+  <text x="114" y="664" class="s">optimistic lock by version</text>
+
+  <rect class="box" x="580" y="500" width="440" height="250" rx="16"/>
+  <text x="608" y="554" class="h">Ledger</text>
+  <text x="608" y="596" class="s">append-only change history</text>
+  <text x="608" y="630" class="s">diff + audit (who · when · where)</text>
+  <text x="608" y="664" class="s">restore: version · previous ·</text>
+  <text x="608" y="696" class="s">point in time</text>
+
+  <rect class="hot" x="1074" y="500" width="440" height="250" rx="16"/>
+  <text x="1102" y="554" class="h">Sparse Merkle Tree</text>
+  <text x="1102" y="596" class="a">depth 256 · SHA-256</text>
+  <text x="1102" y="630" class="a">inclusion / non-inclusion proof</text>
+  <text x="1102" y="664" class="a">buffered per transaction:</text>
+  <text x="1102" y="696" class="a">one bulk write, flush after commit</text>
+
+  <rect class="box" x="86" y="790" width="1428" height="120" rx="16"/>
+  <text x="114" y="842" class="h">MongoDB replica set</text>
+  <text x="114" y="880" class="s">multi-document transactions · Testcontainers scenario tests for concurrency and transaction lifetime</text>
+</svg>

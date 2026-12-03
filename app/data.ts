@@ -11,8 +11,6 @@ import {
   Database,
   FlaskConical,
   Wrench,
-  Laptop,
-  Send,
   FileCode,
   Paintbrush,
   Puzzle,
@@ -68,6 +66,8 @@ export interface Project {
   id: string
   name: string
   shortDescription: string
+  // 카드에서 접지 않아도 보이는 핵심 수치(최대 3줄). 이력서 페이지도 같은 값을 쓴다.
+  highlights?: string[]
   imageUrl?: string
   imageFit?: "cover" | "contain"
   tags?: string[]
@@ -113,6 +113,10 @@ export interface CertificationItem {
 export interface PortfolioData {
   name: string
   title: string
+  // 이력서(PDF)에 찍히는 사이트 주소. 환경변수가 없는 로컬 빌드에서도 같은 값이 나오도록 고정한다.
+  siteUrl: string
+  // 이력서 상단의 경력 요약 한 줄
+  careerSummary: string
   profileImageUrl: string
   coverImageUrl: string
   introduction: string[]
@@ -122,6 +126,8 @@ export interface PortfolioData {
   experiences: Experience[]
   workProjects: Project[]
   personalProjects: Project[]
+  // Projects 섹션 맨 위에 폴더를 열지 않아도 보이는 대표 프로젝트 id (순서대로)
+  flagshipIds: string[]
   education: EducationItem[]
   awards: AwardItem[]
   certifications: CertificationItem[]
@@ -130,12 +136,14 @@ export interface PortfolioData {
 const basePortfolioData: PortfolioData = {
   name: "김호영",
   title: "Backend 개발자",
+  siteUrl: "https://portfolio-red-phi-28.vercel.app",
+  careerSummary: "총 경력 약 3년 2개월 — 재직 약 1년 8개월(제론소프트엔·휴라) + 프리랜서 1년 6개월",
   profileImageUrl: "/profile-image.jpg",
   coverImageUrl: "https://www.notion.so/images/page-cover/solid_yellow.png",
   introduction: [
-    "새로운 기술을 배우는 것에 두려움 없이 새로운 것을 마다 하지 않습니다.",
-    "커뮤니케이션이 중요하다고 생각하며, 항상 의견을 주고받으며 더 좋은 방향으로 가기위해 노력합니다.",
-    "항상 더 효율적으로 코드를 짤 순 없는지 검토하고 더 좋은 기술이 있는지 고민하고 실행에 옮깁니다.",
+    "Kotlin·Spring Boot로 백엔드를 만드는 개발자입니다. IT 자산관리 솔루션 ZeroSet에서 변경 이력의 무결성을 증명하는 Ledger 라이브러리(Current / Ledger / Sparse Merkle Tree)를 설계·구현했고, 밀리던 수집 큐의 원인 네 가지를 찾아 처리량을 약 3배(로컬 부하 측정 45.3 → 136.6건/초)로 올렸습니다.",
+    "도서 검색·도서관 대출·가격 비교 서비스 다독다독(dadok.kr)을 혼자 만들어 운영합니다. 2026년 9월 기준 월 방문 약 8만 회, 매달 제휴 수익이 나는 서비스이고, 외부 API 한도와 저장 장치 장애를 겪으며 전역 레이트 리미터와 호출 예산·감시 장치를 직접 붙였습니다.",
+    "문제를 만나면 재현부터 합니다. 추측 대신 로그·쿼리·부하 측정으로 원인을 좁히고, 고친 뒤에는 회귀 테스트와 문서로 같은 문제가 다시 나오지 않게 남깁니다.",
   ],
   contactLinks: [
     { name: "Email", url: "mailto:hoyoung7827@gmail.com", icon: Mail, text: "hoyoung7827@gmail.com"},
@@ -163,44 +171,57 @@ const basePortfolioData: PortfolioData = {
       skills: [
         { name: "Kotlin", icon: Code2 },
         { name: "Java", icon: Code2 },
-        { name: "Rust", icon: Code2 },
-        { name: "Python", icon: Code2 },
         { name: "Spring Boot", icon: ServerCog },
         { name: "Spring MVC", icon: Server },
+        { name: "Spring Security", icon: Server },
         { name: "Spring Data JPA", icon: Database },
-        { name: "JPA", icon: Database },
         { name: "QueryDSL", icon: Database },
-        { name: "Junit5", icon: Database },
-        { name: "Mockito", icon: Database },
+        { name: "Spring Data MongoDB", icon: Database },
+        { name: "Spring for GraphQL", icon: Server },
+        { name: "RabbitMQ", icon: Network },
+        { name: "gRPC", icon: Network },
+        { name: "JUnit 5", icon: FlaskConical },
+        { name: "Mockito", icon: FlaskConical },
+        { name: "Testcontainers", icon: FlaskConical },
         { name: "Gradle", icon: Wrench },
-        { name: "Intellij", icon: Laptop },
-        { name: "RustRover", icon: Laptop },
-        { name: "Django", icon: Laptop },
-        { name: "Postman", icon: Send },
+        { name: "Rust", icon: Code2 },
+        { name: "Python", icon: Code2 },
+      ],
+    },
+    {
+      name: "Data",
+      skills: [
+        { name: "MongoDB", icon: Database },
+        { name: "MySQL", icon: Database },
+        { name: "Redis", icon: DatabaseZap },
+      ],
+    },
+    {
+      name: "Infra",
+      skills: [
+        { name: "Docker", icon: Container },
+        { name: "Docker Compose", icon: Container },
+        { name: "Kubernetes", icon: Box },
+        { name: "Helm", icon: Box },
+        { name: "GitLab CI", icon: GitFork },
+        { name: "GitHub Actions", icon: Github },
+        { name: "AWS EC2", icon: Cloud },
+        { name: "AWS S3", icon: Archive },
+        { name: "AWS RDS", icon: DatabaseZap },
+        { name: "AWS Route53", icon: Network },
+        { name: "Cloudflare Workers", icon: Cloud },
       ],
     },
     {
       name: "Frontend",
       skills: [
+        { name: "TypeScript", icon: FileCode },
+        { name: "Next.js", icon: FileCode },
+        { name: "React", icon: FileCode },
+        { name: "JavaScript", icon: FileCode },
         { name: "HTML", icon: FileCode },
         { name: "CSS", icon: Paintbrush },
-        { name: "JavaScript", icon: FileCode },
         { name: "Thymeleaf", icon: Leaf },
-      ],
-    },
-    {
-      name: "DevOps",
-      skills: [
-        { name: "AWS EC2", icon: Cloud },
-        { name: "AWS S3", icon: Archive },
-        { name: "AWS Route53", icon: Network },
-        { name: "AWS RDS", icon: DatabaseZap },
-        { name: "GitHub Actions", icon: Github },
-        { name: "Docker", icon: Container },
-        { name: "Docker-Compose", icon: Container },
-        { name: "Kubernetes", icon: Box },
-        { name: "MySQL", icon: Database },
-        { name: "MongoDB", icon: Database },
       ],
     },
     {
@@ -208,8 +229,10 @@ const basePortfolioData: PortfolioData = {
       skills: [
         { name: "Git", icon: GitFork },
         { name: "GitHub", icon: Github },
-        { name: "Microsoft Teams", icon: Users },
+        { name: "GitLab", icon: GitFork },
+        { name: "ClickUp", icon: FileText },
         { name: "Notion", icon: FileText },
+        { name: "Microsoft Teams", icon: Users },
       ],
     },
   ],
@@ -217,10 +240,31 @@ const basePortfolioData: PortfolioData = {
     {
       company: "제론소프트엔(ZeronSoftn)",
       role: "Backend Developer",
-      period: "2025.12 ~ 현재",
+      period: "2025.12 ~ 2026.11",
+      description: [
+        "IT 자산관리 솔루션 ZeroSet 백엔드 — 멀티 레포 MSA를 모노레포·헥사고날 구조로 전환 (outbound Port 68개 분리)",
+        "변경 이력 무결성 증명 라이브러리(Current / Ledger / Sparse Merkle Tree)를 설계·구현해 4개 서비스·7개 도메인에 적용",
+        "수집 큐 적체, MongoDB WriteConflict, 알림 약 4,970건 중복 같은 운영 장애를 재현으로 규명하고 회귀 테스트로 고정",
+      ],
     },
-    { company: "프리랜서 (크몽)", role: "Backend, Frontend Developer", period: "2024.05 ~ 2025.10" },
-    { company: "휴라(HURA)", role: "Backend Developer", period: "2023.10 ~ 2024.04", department: "SW개발팀" },
+    {
+      company: "프리랜서 (크몽)",
+      role: "Backend, Frontend Developer",
+      period: "2024.05 ~ 2025.10",
+      description: [
+        "OTT 구독권 커머스 '아임오티티' 풀스택 단독 개발·운영 — 운영 매출 약 1.2억 원, 네이버 주문 자동 접수·메일 발송으로 수작업 응대 제거",
+        "타로 상담 플랫폼 '타로픽' 백엔드 단독 설계·구현 — PG 결제(포트원·KG이니시스), WebSocket 실시간 상태, OAuth2 인증",
+      ],
+    },
+    {
+      company: "휴라(HURA)",
+      role: "Backend Developer",
+      period: "2023.10 ~ 2024.04",
+      department: "SW개발팀",
+      description: [
+        "실시간 PS-LTE 신호 탐지 서비스 백엔드 단독 개발 — Rust·gRPC 스트림으로 실시간 데이터 전송(지연 0.1초 이내), CPU 사용률 20% 이하로 최적화",
+      ],
+    },
     {
       company: "휴라(HURA)",
       role: "Backend Developer (현장실습)",
@@ -237,11 +281,16 @@ const basePortfolioData: PortfolioData = {
       featured: true,
       category: "company",
       icon: "🗄️",
-      period: "2025.12 ~ 현재",
+      period: "2025.12 ~ 2026.11",
       role: "백엔드 개발",
       liveUrl: "https://home.zeronsoftn.com/pro_zroset",
-      imageUrl: "/zeroset/hero-dashboard.png",
-      imageFit: "cover",
+      imageUrl: "/zeroset/architecture.svg",
+      imageFit: "contain",
+      highlights: [
+        "Ledger 라이브러리 설계·구현 — 현재값·append-only 이력·Sparse Merkle Tree(깊이 256) 포함/비포함 증명을 공통 API로 제공",
+        "수집 큐 처리량 45.3 → 136.6건/초 — PC 약 5천 대 규모를 재현한 로컬 부하 측정, 수정 전·후 같은 데이터 비교",
+        "멀티 레포 MSA를 모노레포·헥사고날 구조로 전환 — outbound Port 68개로 의존 방향 역전, 기존 GraphQL·REST 계약 유지",
+      ],
       overview:
         "제론소프트엔의 IT 자산통합 관리 자동화 솔루션 '제로셋'의 안정화 및 고도화 프로젝트입니다. 에이전트가 수집한 PC·모니터·프린터 등 물리 자산과 소프트웨어 자산을 실시간으로 관리하며, 데이터 오류 발생 시 복구가 불가능하던 기존 구조를 Diff Log + Snapshot 기반의 강건한 감사(Audit) 구조로 재설계했습니다. 기존 멀티 레포 MSA를 멀티모듈 단일 레포로 재구성하고, 변경 이력을 위변조 불가능하게 증명하는 Ledger 시스템을 직접 설계·구현했습니다.",
       techStack: [
@@ -304,7 +353,7 @@ const basePortfolioData: PortfolioData = {
         {
           title: "Ledger(감사 이력) 아키텍처 설계 및 도입",
           items: [
-            "설계 리서치 문서화 — Event Sourcing·CQRS·MS SQL Database Ledger(Updatable ledger table/Digest) 개념을 스터디하고 사내 Docs(142페이지 규모)에 리서치·설계 페이지 다수 작성",
+            "설계 리서치 문서화 — Event Sourcing·CQRS·MS SQL Database Ledger(Updatable ledger table/Digest) 개념을 스터디하고 리서치·설계 문서를 작성해 팀과 공유",
             "저장 구조 4개 설계안 비교(조회 시 aggregation 재계산 비용, Snapshot 컬렉션 운영 부담, S3 즉시 쿼리 불가 등 기준) 후 'Ledger(diff+current 통합 저장, append-only) + Current' 2-컬렉션 구조 채택",
             "Merkle Tree · Sparse Merkle Tree · Hitchhiker Tree 자료구조 비교 검토 후 depth-256 SMT 채택 — Trusted Storage 구현 방안, Snapshot 생성 방식까지 문서로 검증",
             "최신 상태만 저장하던 구조를 Current(최신 상태) + Ledger(append-only 변경 이력) 구조로 분리",
@@ -316,7 +365,6 @@ const basePortfolioData: PortfolioData = {
             "매일 00:30(KST) 스냅샷 생성 시 전체 CRUD를 차단하는 Global Lock으로 스냅샷 정합성 보장",
             "Ledger·Merkle Tree 구조 문서화 및 구조도 작성으로 팀 공유",
           ],
-          imageUrl: ["/zeroset/asset-detail.png", "/zeroset/part-history.png", "/zeroset/delete-history.png"],
         },
         {
           title: "zeron-ledger 공통 라이브러리 구축 (무결성 증명)",
@@ -346,7 +394,6 @@ const basePortfolioData: PortfolioData = {
             "swAssetCurrent 1470건 → 495 그룹 자동 시드(매칭률 100%), 거친 prefix는 inclusion 알고리즘으로 자동 정리",
             "device union 기반 설치 수량 중복 카운트 및 페이지 단위 그룹화의 페이징 깨짐 문제 해결",
           ],
-          imageUrl: ["/zeroset/license.png", "/zeroset/os-license.png"],
         },
         {
           title: "폰트(Font) 자산·라이선스 관리 기능 구현",
@@ -395,25 +442,46 @@ const basePortfolioData: PortfolioData = {
           title: "GraphQL 예외 처리 정비 & Spring Boot 3.5.15 업그레이드",
           items: [
             "존재하지 않는 ID 조회 시 BadRequest가 500으로 반환되던 GraphQL 예외 처리 경로 수정 (에러 케이스를 직접 주입해 검증)",
-            "ZeroSet 모듈·Device-manage 전반 Spring Boot 2.7.18 → 3.5.15 업그레이드 진행 및 GraphqlConfig 등 버전 이슈 대응 (진행 중) — 1월 모노레포 전환 시점부터 3.x 마이그레이션 실익을 검토해온 계획의 실행",
+            "Spring Boot 2.7.18 → 3.4.2(2026.01) → 3.5.15(2026.07), Kotlin 1.9.22 → 2.3.20 단계적 업그레이드 — javax→jakarta 전환, spring-graphql 1.4 API 변경, GraphQL 코드 생성 플러그인 호환 이슈를 해결해 운영 배포",
           ],
         },
         {
-          title: "(진행 중) ZeroMon 동적 데이터 추출기 — 고객 셀프서비스 통계/리포트",
+          title: "ZeroMon 동적 데이터 추출기 — 셀프서비스 통계/리포트 (설계·구현, 운영 미반영)",
           items: [
-            "수동 DB Query로 만들어 주던 고객 리포트를 고객사가 직접 원하는 형태로 추출할 수 있게 하는 기능 설계",
-            "MongoDB aggregation 기반 동적 컬럼 구성 — 생산시점별 PC/모니터 목록, PC별 네트워크(DNS) 정보, NIC 그룹핑을 통한 미인가 장치 확인 등 고객 사례 대응",
-            "서버 리소스 보호를 위해 1회성 실행으로 제한하되 preset은 저장 가능하도록 설계",
+            "수동 DB Query로 만들어 주던 리포트를 사용자가 원하는 컬럼을 골라 직접 추출할 수 있게 하는 신규 서비스 설계·구현 (브랜치 구현 완료, main 미머지)",
+            "컬럼 화이트리스트로 필요한 조인만 $lookup 하는 MongoDB aggregation 파이프라인을 동적으로 조립 — PC·모니터·NIC 기준 리포트와 Group By 통계, 엑셀 내려받기",
+            "$facet 대신 분리 실행으로 16MB BSON 한계를 피하고, 프리셋 저장·엑셀 10만 건 한도로 서버 리소스 보호",
+          ],
+        },
+        {
+          title: "수집 큐 적체 재현·해소 (2026.10)",
+          items: [
+            "운영에서만 큐가 밀리던 문제를, 로컬에 MongoDB 레플리카셋 + RabbitMQ를 띄우고 운영 규모(PC 약 5천 대, 변경 이력 약 47만 건)로 재현해 원인을 네 가지로 분리",
+            "① 이미 분리된 주변장치까지 매번 재전송 ② 큐 2개를 리스너 스레드 1개가 처리하고 메시지 1건에 DB를 8~9번 왕복 ③ 원장 인덱스가 트랜잭션 안에서 만들어지다 실패해 쓰기마다 풀스캔 ④ 다시 해도 처리할 수 없는 메시지까지 무조건 requeue",
+            "재전송 조건 추가, 리스너 분리와 중복 조회 제거, 인덱스를 서비스 시작 시 트랜잭션 밖에서 생성, 재시도해도 안 될 실패는 내용을 로그에 남기고 버리도록 수정",
+            "수정 전·후 jar를 같은 데이터로 번갈아 띄워 비교(로컬): 한 바퀴 전송량 30,790 → 13,289건, 메시지 1건당 DB 명령 8.45 → 3.52회, 원장 쓰기가 섞인 처리량 45.3 → 136.6건/초, 처리 불가 메시지 1건의 재전달 초당 1,046회 → 0",
+          ],
+        },
+        {
+          title: "MongoDB WriteConflict·트랜잭션 수명 초과 해소 (2026.09)",
+          items: [
+            "반복되던 WriteConflict의 원인을 'SMT root 갱신이 호출자 트랜잭션 안에서 tenant당 1건뿐인 루트 문서를 쓰는 구조'로 규명 — SMT flush를 afterCommit으로 옮기고 쓰기 서비스에 자체 트랜잭션(TransactionTemplate) 도입",
+            "SW 설치 알림이 약 4,970건 중복 생성된 장애 추적 — legacy 필드 호환용 $or 조회가 인덱스를 못 타 SW 600개 목록 트랜잭션이 MongoDB 수명 60초를 넘겨 롤백·requeue를 반복했고, 알림이 저장보다 먼저 나가 롤백 때마다 알림만 남던 구조",
+            "조회 조건을 인덱스 적중 형태로 바꾸고 알림을 저장 뒤 발송으로 이동, 그룹 계층마다 나가던 알림을 에이전트 그룹 1건으로 정리",
+            "Testcontainers MongoDB 레플리카셋 위에서 실제 서비스 빈을 띄운 시나리오 테스트로 회귀 고정 — 2스레드 동시 처리 시 current 160건·SMT root hash 일치, 풀스캔 횟수 검증",
           ],
         },
       ],
       achievements: [
+        "운영 규모를 재현한 로컬 부하 측정에서 수집 큐 처리량 45.3 → 136.6건/초, 메시지 1건당 DB 명령 8.45 → 3.52회로 개선",
+        "MongoDB WriteConflict, 트랜잭션 수명(60초) 초과, 알림 약 4,970건 중복의 원인을 규명하고 Testcontainers 시나리오 테스트로 회귀 고정",
+        "Spring Boot 2.7 → 3.5, Kotlin 1.9 → 2.3 단계적 업그레이드를 운영 배포까지 완료",
         "복구 불가·정합성 오류가 있던 기존 구조를 Current + Ledger + SMT 기반의 위변조 증명 가능한 감사 구조로 재설계",
         "Ledger 무결성 검증 로직을 core/mongodb/spring-boot-starter/testkit 멀티모듈 공통 라이브러리(zeron-ledger)로 추출",
         "SMT 갱신 비용을 전체 재계산에서 트랜잭션 단위 증분 + 버퍼링으로 최적화하여 DB write를 트랜잭션당 1회로 축소",
         "운영 메타데이터만 바뀌는 무의미한 Ledger version 증가와 Current 조회 miss로 인한 중복 자산 생성 제거",
         "Trie 매칭 메타 카탈로그로 감지 SW 자동 그룹화(매칭률 100%) 및 폰트 자산·라이선스 관리 기능 신규 도입",
-        "고객사 요구사항(PC 그룹 동기화·내부망 지도·동적 리포트)을 2주 스프린트 단위로 릴리스 — tangible-asset-service 5.0.3 등 버전 릴리스 주도",
+        "고객사 요구사항인 PC 그룹 동기화를 스프린트 내 설계·구현해 tangible-asset-service 5.0.3으로 릴리스, 내부망 지도·동적 리포트는 구현까지 완료(운영 미반영)",
         "레거시 병행 운영(Strangler Pattern) + 00:30 Global Lock 스냅샷 정책으로 서비스 중단 없이 점진 전환 — 프론트 GraphQL 인터페이스 무변경 유지",
         "Event Sourcing·CQRS·SMT 리서치와 설계안 4종 비교 문서로 아키텍처 의사결정 주도 — '3월 설계 → 4월 개발 → 5월 초 릴리즈' 로드맵을 직접 수립하고 달성",
       ],
@@ -567,6 +635,11 @@ const basePortfolioData: PortfolioData = {
       role: "백엔드, 프론트엔드 개발",
       liveUrl: "https://imott.co.kr/",
       imageUrl: "/imott-logo.jpg",
+      highlights: [
+        "네이버 주문 자동 접수 + 고객 메일 자동 발송으로 수작업 응대 제거",
+        "재고·매출·매입가·커미션을 시각화한 직원/어드민 대시보드, 한국어·영어 지원",
+        "백엔드·Thymeleaf 프론트·AWS 배포까지 풀스택 단독",
+      ],
       overview:
         "여러 OTT 구독권을 할인가에 판매하는 커머스 서비스로, 백엔드와 Thymeleaf 프론트를 단독으로 맡았습니다. 가장 큰 과제는 네이버 등으로 들어오는 주문을 사람이 일일이 접수·응대하던 수작업을 없애는 것이었습니다. 주문 자동 접수 + 고객 메일 자동 발송(주문 완료·재고 부족) 파이프라인으로 운영 부담을 줄였고, 재고·매출·커미션을 한눈에 보는 직원/어드민 대시보드를 구축했습니다. 별도 프론트 인력 없이 빠르게 출시하려고 Thymeleaf 서버 렌더링을 택했습니다.",
       techStack: [
@@ -766,6 +839,115 @@ const basePortfolioData: PortfolioData = {
   ],
   personalProjects: [
     {
+      id: "dadok",
+      name: "다독다독 (dadok.kr)",
+      shortDescription: "도서 검색·도서관 대출·가격 비교를 한 번에 — 혼자 만들어 운영하는 실서비스",
+      type: "personal",
+      featured: true,
+      icon: "📚",
+      imageUrl: "/dadok/home.jpg",
+      imageFit: "cover",
+      highlights: [
+        "월 방문 약 8만 회·페이지뷰 약 13만 (2026.09, 봇 제외) — 유입의 84%가 네이버 검색, 매달 제휴 수익 발생",
+        "외부 API 이용 제한(36시간)을 겪은 뒤 Durable Object 전역 레이트 리미터를 fail-closed로 설계·도입",
+        "저장 장치 장애의 감지 시간을 6일 → 24시간 → 1시간으로 단축 (센티넬·기동 가드·매시 점검)",
+      ],
+      tags: ["Kotlin", "Spring Boot", "MongoDB", "Next.js", "Cloudflare Workers", "Durable Objects"],
+      period: "2026.05 ~ 운영 중",
+      role: "기획·개발·운영 (1인)",
+      liveUrl: "https://dadok.kr",
+      overview:
+        "읽고 싶은 책을 찾으면 가까운 도서관 소장 여부와 온라인 가격을 한 화면에서 보여 주는 서비스입니다. 2026년 5월에 시작해 프론트(Next.js), API 게이트웨이(Cloudflare Workers), 백엔드(Spring Boot 3.5 + Kotlin 2.0 + MongoDB), 집 미니PC 인프라까지 혼자 만들고 운영합니다. 약 31만 권의 도서 코퍼스와 약 32만 URL의 사이트맵을 서빙하며, 2026년 9월 기준 월 방문 약 8만 회·네이버 검색 클릭 하루 약 2천 회, 매달 20만~30만 원대 제휴 수익이 납니다. 호출 한도가 있는 외부 API 세 개와 집에 둔 서버 한 대로 굴리는 구조라, 한도 초과와 장비 장애를 직접 겪고 막는 일이 이 프로젝트의 핵심이었습니다.",
+      techStack: [
+        "Kotlin",
+        "Spring Boot 3.5",
+        "MongoDB",
+        "Next.js 16",
+        "TypeScript",
+        "OpenNext",
+        "Cloudflare Workers",
+        "Durable Objects",
+        "Cloudflare R2",
+        "Cloudflare Tunnel",
+        "Docker Compose",
+      ],
+      teamComposition: ["1인 기획·개발·운영"],
+      tasks: [
+        {
+          title: "아키텍처 — Cloudflare 엣지 + 집 미니PC 백엔드",
+          items: [
+            "브라우저 → Web Worker(Next.js SSR/ISR) → API Worker(시크릿·CORS·엣지 캐시) → Cloudflare Tunnel → 미니PC의 Spring Boot·MongoDB 순서로 흐르는 구조. 외부 API 키는 브라우저에 두지 않고 전부 서버 쪽에서만 사용",
+            "책 상세 약 30만 페이지를 ISR(7일)로 서빙하고, 표지 약 25만 장과 도서관 정보를 미니PC 디스크에 누적해 외부 의존도를 줄임",
+            "Worker → 미니PC 왕복이 2~3초 걸리던 원인을 '요청마다 새 연결을 맺는 비용'으로 계측(서버 내부 처리는 약 5ms)하고 Cloudflare Tunnel로 전환",
+          ],
+          imageUrl: "/dadok/architecture.svg",
+        },
+        {
+          title: "쿠팡 API 이용 제한 → 전역 레이트 리미터 (2026.10)",
+          items: [
+            "쿠팡 파트너스 검색 API가 '과도한 호출'로 36시간 이용 제한 — 그동안 가격 비교가 전부 폴백 링크로 떨어짐",
+            "원인 분석: 엣지 위치마다 Worker가 따로 돌아 전역 호출 수를 아무도 몰랐고, JS를 실행하는 크롤러와 저장 장치 장애 때의 fail-open 경로가 겹침. 업스트림 호출 수를 한 번도 측정한 적이 없었다는 점이 근본 문제",
+            "Durable Object 단일 인스턴스로 전역 상한(분당 30·초당 8·시간당 1,000)을 두고, 리미터가 고장 나면 호출하지 않는 fail-closed로 설계 — 하루치 수수료 손실보다 재제한이 더 비싸다는 판단",
+            "경고 문구를 등급으로 분류해 정지 시간을 5분·1시간·24시간·수동 해제로 나누고, 크롤러 요청 즉답·같은 키워드 동시 요청 합치기·서명 불일치(401) 버그 수정으로 낭비 호출 제거",
+            "쿠팡 실호출 없이 도는 테스트 하네스 20케이스 작성, 호출 1건마다 로그를 남겨 처음으로 호출량을 실측할 수 있게 함",
+          ],
+        },
+        {
+          title: "하루 30,000회 호출 예산 설계 (도서관 정보나루 API)",
+          items: [
+            "하루 30,000회·지정 IP에서만 쓸 수 있는 공공 API — 매일 돌던 전체 크롤(약 22,800회, 한도의 76%)을 주 1회로 줄이고 평일은 신간만 수집",
+            "호출 수를 MongoDB에 주기 저장해 재시작해도 0으로 돌아가지 않게 하고, 소비처별 차단선(줄거리 보강 60%·대출 알림 85%·소장 조회 90%·전체 100%)을 두어 검색·상세 같은 핵심 호출을 끝까지 보존",
+            "한도 경보의 원인이 JS를 실행하는 봇의 상세 호출임을 Workers 로그로 확인 — 크롤러 게이트와 WAF 규칙으로 막아 Worker 경유 호출이 하루 약 8,400 → 약 3,000회(-64%)",
+          ],
+        },
+        {
+          title: "저장 장치 장애와 단계별 가드",
+          items: [
+            "외장 SSD가 USB 순간 끊김으로 언마운트된 상태에서 컨테이너가 재시작되면 내장 디스크의 옛 사본 DB로 붙는 장애 — 한 번은 6일 동안 옛 데이터로 운영된 뒤에야 발견",
+            "센티넬 파일, MongoDB 마커 문서, 기동 가드(SSD가 아니면 DB 기동 거부), 매시 점검 메일을 단계적으로 추가 — 감지 시간 6일 → 24시간 → 1시간, 이후 장애에서는 사본 DB 운영 없이 수 분 만에 복구",
+            "'옛 사본으로 계속 서비스'보다 '잠깐의 다운타임'이 낫다고 판단해 기동 거부를 선택",
+            "남은 과제: I/O가 멈추는 형태의 장애에서는 내부 가드가 침묵했음 — 외부 헬스체크와 하드웨어 교체가 다음 단계",
+          ],
+        },
+        {
+          title: "콜드 스타트마다 ISR 캐시가 무효가 되던 문제",
+          items: [
+            "새 Worker isolate가 뜰 때마다 캐시된 페이지가 STALE로 판정돼 다시 렌더링(= 외부 API 재호출)되는 현상을 응답 헤더로 확인하고, 프레임워크의 revalidate 1초 폴백이 원인임을 추적",
+            "OpenNext 캐시 인터셉션으로 Next 서버에 들어가기 전에 캐시를 판정하도록 변경 — 배포 뒤 작가 페이지 10개의 두 번째 요청이 10/10 HIT",
+            "만료 뒤 첫 요청은 재생성을 기다린다는 트레이드오프를 문서에 기록",
+          ],
+        },
+        {
+          title: "Java → Kotlin·MongoDB 백엔드 이전",
+          items: [
+            "메모리 + 디스크 JSON으로 돌던 Java 백엔드가 OOM으로 죽은 뒤 Spring Boot 3.5 + Kotlin + MongoDB로 이전 (2026.05)",
+            "옛 컨트롤러 7개·매핑 31개를 새 코드와 줄 단위로 대조해 누락·회귀 8건 복원",
+            "문서 전체를 교체하던 야간 크롤 저장이 다른 쓰기를 덮어쓰던 lost update를 필드 단위 $set/$inc로 차단, sparse 인덱스로 29만 건 COLLSCAN 제거",
+            "포인트·출석은 서버 권위(조건부 원자 업데이트), 찜·독서 일지는 rev 기반 last-write-wins로 기기 간 동기화",
+          ],
+        },
+        {
+          title: "개발 방식 — AI 코딩 도구를 규칙으로 통제",
+          items: [
+            "설계와 운영 판단은 직접 하고, 구현과 리뷰에는 Claude Code를 적극 활용",
+            "테스트를 먼저 쓰고, '완료'를 말하기 전에 증명 명령을 다시 돌려 결과를 확인하는 완료 게이트와 변경마다 문서를 함께 고치는 규칙을 직접 만들어 적용",
+            "프론트 95개·API Worker 28개·백엔드 88개 테스트, 5개월간 PR 368건 머지",
+          ],
+        },
+        {
+          title: "화면",
+          items: ["홈(검색·카테고리), 책 상세(도서관 대출 통계·줄거리·가격), 검색 결과, 출석·포인트"],
+          imageUrl: ["/dadok/home.jpg", "/dadok/book-detail.jpg", "/dadok/search.jpg", "/dadok/reading.jpg"],
+        },
+      ],
+      achievements: [
+        "2026.09 기준 월 방문 약 8만 회·페이지뷰 약 13만(봇 제외), 네이버 검색 클릭 하루 약 2천 회, 매달 20만~30만 원대 제휴 수익",
+        "네이버에 약 21만 페이지 색인(사이트맵 약 32만 URL), 2회 이상 출석한 사용자 약 3,700명 (2026.10)",
+        "외부 API 이용 제한과 저장 장치 장애를 겪을 때마다 원인 기록 → 가드 → 테스트로 남겨 같은 장애의 감지·복구 시간을 단축",
+        "프론트·API 게이트웨이·백엔드·인프라를 혼자 운영하며 5개월간 PR 368건 머지",
+      ],
+    },
+    {
       id: "devdeck",
       name: "DevDeck",
       shortDescription: "일정·음악·Git를 터미널 한 곳에서 처리하는 개발자용 CLI · npm 1,000+ 다운로드",
@@ -774,6 +956,11 @@ const basePortfolioData: PortfolioData = {
       icon: "🎴",
       imageUrl: "/devdeck-banner.png",
       imageFit: "contain",
+      highlights: [
+        "deck 한 명령으로 일정(Daily Dashboard)·음악(Terminal Jukebox)·Git 작업을 터미널에서 처리",
+        "캐시 + 백그라운드 갱신으로 시작 속도 저하 최소화",
+        "한국어·영어·일본어·중국어 지원, 환경 진단·업데이트 자동 점검",
+      ],
       tags: ["Node.js", "CLI", "Git", "mpv", "yt-dlp", "i18n", "Terminal UI"],
       period: "2026.02 ~ 현재",
       role: "기획, 개발 (1인)",
@@ -856,7 +1043,7 @@ const basePortfolioData: PortfolioData = {
       tasks: [
         {
           title: "DB 구축 및 환경 구성",
-          items: ["DB 구축 및 환경구성 은 아래 문서 아이콘에서 확인해주세요."],
+          items: ["DB 구축 및 환경 구성은 아래 문서 아이콘에서 확인해주세요."],
         },
         {
           title: "다크/라이트 모드",
@@ -876,7 +1063,7 @@ const basePortfolioData: PortfolioData = {
           title: "로컬 회원가입 및 로그인 / SNS 로그인",
           items: [
             "하루의끝 사이트에서 계정을 만들 수 있고, 또는 SNS ( 카카오, 구글 )을 통하여 하루의끝 계정을 만들 수 있습니다.\n\n",
-            "카카오 구글 로그인은 Oatuh2.0 code 방식으로 구현하였으며, 두 로그인 기능 모두 로그인을 하게 되면, jwt(atk, rtk)를 발급하여 인증을 하는 방식입니다.",
+            "카카오 구글 로그인은 OAuth 2.0 code 방식으로 구현하였으며, 두 로그인 기능 모두 로그인을 하게 되면, jwt(atk, rtk)를 발급하여 인증을 하는 방식입니다.",
           ],
           imageUrl: "https://www.youtube.com/embed/vRXt4EmXfLc",
         },
@@ -910,7 +1097,7 @@ const basePortfolioData: PortfolioData = {
         {
           title: "구글스토어 출시",
           items: [
-            "리엑티브 네이티브를 통하여, Android를 개발하였으며, 구글스토어에 “하루의끝” 으로 어플을 출시하게 되었습니다.",
+            "리액트 네이티브로, Android를 개발하였으며, 구글스토어에 “하루의끝” 으로 어플을 출시하게 되었습니다.",
           ],
           imageUrl: "/haru2end/google-play-screenshot.png",
         },
@@ -1228,6 +1415,7 @@ const basePortfolioData: PortfolioData = {
       ],
     },
   ],
+  flagshipIds: ["zeroset", "dadok", "imott", "devdeck"],
   education: [
     { institution: "한양사이버대학교", degree: "응용소프트웨어공학과", period: "2024.02 ~ 현재", status: "재학중" },
     { institution: "대덕SW마이스터고", degree: "소프트웨어개발학과", period: "2020.03 ~ 2024.01.12", status: "졸업" },

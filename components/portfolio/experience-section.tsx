@@ -19,6 +19,13 @@ export function ExperienceSection() {
               {exp.role}
               {exp.department ? ` · ${exp.department}` : ""}
             </p>
+            {exp.description && (
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-600 marker:text-slate-300 dark:text-slate-400 dark:marker:text-slate-600">
+                {exp.description.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            )}
           </div>
         ))}
       </div>

@@ -15,6 +15,11 @@ const STORAGE_KEY = "portfolio:lastFolder"
 const work = portfolioData.workProjects
 const personal = portfolioData.personalProjects
 
+// 폴더를 열지 않아도 보이는 대표 프로젝트 (app/data.ts flagshipIds 순서)
+const flagship = portfolioData.flagshipIds
+  .map((id) => [...work, ...personal].find((p) => p.id === id))
+  .filter((p): p is Project => p !== undefined)
+
 type FolderNode = {
   key: string
   label: string
@@ -208,6 +213,15 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="scroll-mt-24 border-t border-[var(--hairline)] py-12 lg:py-16">
       <SectionTitle title="Projects" number="04" />
+
+      <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">대표 프로젝트</h3>
+      <div className="mb-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        {flagship.map((p) => (
+          <ProjectCard key={p.id} project={p} detail="dialog" />
+        ))}
+      </div>
+
+      <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">전체 프로젝트</h3>
 
       {resumePath && (
         <div className="mb-6 flex flex-col gap-3 rounded-xl border border-amber-500/30 bg-amber-500/[0.08] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">

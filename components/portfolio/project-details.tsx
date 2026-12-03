@@ -13,6 +13,8 @@ export const chip =
 const label = "mb-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500"
 const marker = "list-disc space-y-1 pl-5 marker:text-slate-300 dark:marker:text-zinc-600"
 const imgBorder = "border-black/10 dark:border-white/10"
+// 직접 그린 다이어그램(SVG)은 작은 썸네일로 자르면 읽을 수 없어 폭 전체로, 잘리지 않게 보여 준다.
+const isDiagram = (url: string | string[]) => typeof url === "string" && url.endsWith(".svg")
 
 export function ProjectDetails({ project }: { project: Project }) {
   return (
@@ -81,13 +83,19 @@ export function ProjectDetails({ project }: { project: Project }) {
                   </div>
                 ) : (
                   <div
-                    className={`relative mt-2 h-[150px] w-[200px] cursor-pointer overflow-hidden rounded-md border ${imgBorder}`}
+                    className={`relative mt-2 cursor-pointer overflow-hidden rounded-md border ${imgBorder} ${
+                      isDiagram(task.imageUrl) ? "aspect-[16/10] w-full" : "h-[150px] w-[200px]"
+                    }`}
                   >
                     <Image
                       src={task.imageUrl as string}
                       alt={task.title}
                       fill
-                      className="object-cover transition-transform duration-300 hover:scale-110"
+                      className={
+                        isDiagram(task.imageUrl)
+                          ? "object-contain"
+                          : "object-cover transition-transform duration-300 hover:scale-110"
+                      }
                     />
                   </div>
                 )}
