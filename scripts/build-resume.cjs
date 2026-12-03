@@ -17,8 +17,8 @@ const ROOT = path.join(__dirname, "..")
 const OUT = path.join(ROOT, "public", "resume.pdf")
 const PORT = 3111
 const MAX_PAGES = 2
-// 국내 휴대전화(010-…)와 국가번호 표기(+82 10 …) 둘 다 잡는다
-const PHONE = /(?:\+?82[\s.\-]*\(?0?\)?[\s.\-]*|0)1[016789][\s.\-–‑·\/_)]{0,3}\d{3,4}[\s.\-–‑·\/_)]{0,3}\d{4}(?!\d)/
+// 국내 휴대전화(010-…)와 국가번호 표기(+82 10 …) 둘 다 잡는다. 숫자 중간(· 로 이어 쓴 연도 나열 등)에서는 시작하지 않는다
+const PHONE = /(?<!\d)(?:\+?82[\s.\-–‑·\/_)]*\(?0?\)?[\s.\-–‑·\/_)]*|0)1[016789][\s.\-–‑·\/_)]{0,3}\d{3,4}[\s.\-–‑·\/_)]{0,3}\d{4}(?!\d)/
 
 // 포트를 다른 프로세스(이전 실행이 남긴 서버 등)가 쓰고 있으면 next start 는 조용히 죽고,
 // 그 서버의 옛 빌드로 PDF 를 찍게 된다 — 시작 전에 막는다.
@@ -96,6 +96,8 @@ async function main() {
     const foreign = fonts.filter((name) => !name.startsWith("Pretendard"))
     if (foreign.length) throw new Error(`Pretendard 가 아닌 글꼴이 PDF 에 들어갔다: ${foreign.join(", ")}`)
 
+    // 포트 검사 뒤 다른 실행과 겹치면 우리 next start 는 EADDRINUSE 로 죽고 남의 서버가 응답한다 — 그때는 쓰지 않는다
+    if (exited) throw new Error("next start 가 도중에 종료됐다 — 다른 프로세스의 서버로 찍었을 수 있어 PDF 를 쓰지 않는다")
     fs.writeFileSync(OUT, pdf)
     console.log(`resume.pdf: ${pages}쪽, ${(pdf.length / 1024).toFixed(0)}KB → ${path.relative(ROOT, OUT)}`)
   } finally {

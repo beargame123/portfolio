@@ -141,8 +141,8 @@ const basePortfolioData: PortfolioData = {
   profileImageUrl: "/profile-image.jpg",
   coverImageUrl: "https://www.notion.so/images/page-cover/solid_yellow.png",
   introduction: [
-    "Kotlin·Spring Boot로 백엔드를 만드는 개발자입니다. IT 자산관리 솔루션 ZeroSet에서 변경 이력을 남기고 현재 상태의 무결성을 증명하는 Ledger 라이브러리(Current / Ledger / Sparse Merkle Tree)를 설계·구현했습니다. 수집 큐가 밀리던 원인 네 가지를 찾아 고쳤고, 운영에 가까운 규모를 재현한 로컬 부하 측정에서 처리량이 약 3배(45.3 → 136.6건/초, Ledger 쓰기 동시 조건)로 올랐습니다.",
-    "도서 검색·도서관 대출·온라인 가격 확인 서비스 다독다독(dadok.kr)을 혼자 만들어 운영합니다. 2026년 9월 기준 월 방문이 약 8만 회이고 제휴 수익이 나는 서비스입니다. 외부 API 이용 제한과 저장 장치 장애를 겪으며 전역 레이트 리미터와 호출 예산·감시 장치를 직접 붙였습니다.",
+    "Kotlin·Spring Boot로 백엔드를 만드는 개발자입니다. IT 자산관리 솔루션 ZeroSet에서 변경 이력을 남기고 현재 상태의 무결성을 증명하는 Ledger 라이브러리(Current / Ledger / Sparse Merkle Tree)를 설계·구현했습니다. 수집 큐 적체를 운영에 가까운 규모로 로컬에 재현해 그 재현 환경에서 확인한 원인 네 가지를 고쳤고, 같은 데이터로 잰 로컬 부하 측정에서 처리량이 약 3배(45.3 → 136.6건/초, Ledger 쓰기 동시 조건)로 올랐습니다.",
+    "도서 검색·도서관 대출·온라인 가격 확인 서비스 다독다독(dadok.kr)을 혼자 만들어 운영합니다. 2026년 9월 기준 월 방문이 약 8만 회이고 제휴 수익이 나는 서비스입니다. 외부 API 호출 한도·이용 제한과 저장 장치 장애를 겪으며 전역 레이트 리미터와 호출 예산·감시 장치를 직접 붙였습니다.",
     "문제를 만나면 재현부터 합니다. 추측 대신 로그·쿼리·부하 측정으로 원인을 좁히고, 고친 뒤에는 회귀 테스트와 문서로 같은 문제가 다시 나오지 않게 남깁니다.",
   ],
   contactLinks: [
@@ -245,7 +245,7 @@ const basePortfolioData: PortfolioData = {
       description: [
         "IT 자산관리 솔루션 ZeroSet 백엔드 — 멀티 레포 MSA를 모노레포·'실용주의 헥사고날' 구조로 전환",
         "변경 이력 보존·현재 상태 무결성 증명 라이브러리(Current / Ledger / Sparse Merkle Tree)를 설계·구현해 4개 서비스·7개 도메인에 적용",
-        "수집 큐 적체는 로컬 부하 재현으로, MongoDB WriteConflict·알림 약 4,970건 중복은 재현 시나리오 테스트로 원인을 규명하고 회귀 테스트로 남김",
+        "수집 큐 적체는 로컬 부하 재현에서 원인 네 가지를 확인해 수정, MongoDB WriteConflict·알림 약 4,970건 중복은 원인을 규명·수정한 뒤 시나리오 테스트를 회귀 테스트로 추가",
       ],
     },
     {
@@ -330,7 +330,7 @@ const basePortfolioData: PortfolioData = {
           title: "'실용주의 헥사고날' 아키텍처 설계·적용 (서비스 5종)",
           items: [
             "Controller/Resolver가 Service와 Repository를 직접 엮던 레거시 구조를 UseCase/Service → outbound Port → Persistence Adapter → Repository 의존 방향으로 재설계",
-            "Collect·Tangible·Software·Software-Meta·Setting 5개 서비스에 같은 패키지 표준 적용 — Resolver는 GraphQL 요청/응답 변환, Service는 비즈니스 로직, Repository·Client 호출은 Port 뒤로 이동 (일부 직접 의존을 허용한 '실용주의 헥사고날')",
+            "Collect·Tangible·Software·Software-Meta·Setting 5개 서비스에 패키지 표준 적용 — Resolver는 GraphQL 요청/응답 변환, Service는 비즈니스 로직, Repository·Client 호출은 Port 뒤로 이동 (일부 직접 의존을 허용한 '실용주의 헥사고날')",
             "swAsset 그룹핑처럼 Resolver 안에 섞여 있던 핵심 비즈니스 로직을 Service 계층으로 분리 (기존 GraphQL 응답 필드와 DB 동작은 그대로 유지)",
             "오류 리스크가 낮은 서비스부터 순차 전환하는 전략 수립 — setting → collect → tangible → software 순서로 진행해 장애 리스크 최소화",
             "SW 자산·SW 메타 모듈은 변경한 Service에 회귀 테스트를 추가(59건·11건 통과), 나머지 모듈은 컴파일과 코드 대조로 검증",
@@ -409,7 +409,7 @@ const basePortfolioData: PortfolioData = {
           items: [
             "Tangible Chart NPE, \"null\" 문자열이 저장되는 버그, 자산 상태 수정 불가, 부품교체 이력 '제품' 표기 오류, PMG·Agent 설치 기기 리스트 버그 등 운영 버그 수정",
             "Ledger에서 version만 올라가는 문제 2건 추적·수정, (Soft·Tan·Sett) DreamChartInput GraphQL 바인딩 자동 변환 문제 해결",
-            "SW 사용시간 집계(ProcessMileage) 정비 — 매일 자정 'SW 자산 × 설치 기기'만큼 문서를 미리 만들던 스케줄러를 제거하고 첫 수집 때 생성하는 방식으로 일원화, 메타 정보 덮어쓰기·식별자(groupId·userId) 갱신 불가 문제는 원인과 선택지를 문서로 정리 (결정 대기)",
+            "SW 사용시간 집계(ProcessMileage) 정비 — 매일 자정 'SW 자산 × 설치 기기'만큼 문서를 미리 만들던 스케줄러를 비활성화하고 첫 수집 때 생성하는 방식으로 일원화, 메타 정보 덮어쓰기·식별자(groupId·userId) 갱신 불가 문제는 원인과 선택지를 문서로 정리 (결정 대기)",
             "UserDetail 컬렉션 이름 변경 및 UserDetail-swAsset groupId 불일치 문제 수정",
           ],
         },
@@ -484,7 +484,7 @@ const basePortfolioData: PortfolioData = {
         "Trie 매칭 메타 카탈로그로 감지 SW 자동 그룹화(dev 환경 1,470건 → 카탈로그 495개) 및 폰트 자산·라이선스 관리 기능 신규 도입",
         "고객사 요구사항인 PC 그룹 동기화를 스프린트 내 설계·구현해 운영 배포 차트에 반영(릴리스 후보 버전), 내부망 지도·동적 리포트는 구현까지 완료(운영 미반영)",
         "레거시 서비스를 운영하면서 신규 모듈을 병행 개발해 교체 — Port/Adapter 분리 과정에서는 기존 GraphQL·REST 요청/응답 필드를 유지",
-        "저장 구조 설계안 4종 비교와 자료구조 비교(Merkle Tree·SMT·Hitchhiker Tree) 문서로 저장 구조·SMT 채택 근거를 정리 — 2026.03 설계안 비교 → 2026.04 구현 → 2026.05 첫 릴리스 태그",
+        "저장 구조 설계안 4종 비교와 무결성 증명 방식 4안 비교(Hash chain·Snapshot hash·Merkle Tree·SMT) 문서로 저장 구조·SMT 채택 근거를 정리 — 2026.03 설계안 비교 → 2026.04 구현 → 2026.05 첫 릴리스 태그",
       ],
       tags: ["Kotlin", "Spring Boot", "MSA", "MongoDB", "Ledger", "Merkle Tree", "RabbitMQ", "GraphQL"],
     },
@@ -849,7 +849,7 @@ const basePortfolioData: PortfolioData = {
       imageUrl: "/dadok/home.jpg",
       imageFit: "cover",
       highlights: [
-        "월 방문 약 8만 회·페이지뷰 약 13만 회 (2026.09, Cloudflare Web Analytics·봇 필터 적용) — 유입의 84%가 네이버 검색, 제휴 수익 발생",
+        "월 방문 약 8만 회·페이지뷰 약 13만 회 (2026.09, Cloudflare Web Analytics·봇 필터 적용) — 유입의 84%가 네이버 검색(GA4 세션 기준), 제휴 수익 발생",
         "외부 API 이용 제한(36시간)을 겪은 뒤 Durable Object 전역 레이트 리미터를 fail-closed로 설계·도입",
         "저장 장치 언마운트 장애의 감지 시간을 약 6일 → 24시간 → 1시간으로 단축 (센티넬·기동 가드·매시 점검)",
       ],
@@ -858,7 +858,7 @@ const basePortfolioData: PortfolioData = {
       role: "기획·개발·운영 (1인)",
       liveUrl: "https://dadok.kr",
       overview:
-        "읽고 싶은 책을 찾으면 가까운 도서관 소장 여부와 온라인 가격을 한 화면에서 보여 주는 서비스입니다. 2026년 5월에 시작해 프론트(Next.js), API 게이트웨이(Cloudflare Workers), 백엔드(Spring Boot 3.5 + Kotlin 2.0 + MongoDB), 집 미니PC 인프라까지 혼자 만들고 운영합니다. 약 31만 권의 도서 코퍼스와 약 32만 URL의 사이트맵을 서빙하며, 2026년 9월 기준 월 방문 약 8만 회·네이버 검색 클릭 하루 약 2천 회이고, 2026년 9~10월 기준 월 20만~30만 원대 제휴 수익이 납니다. 호출 한도가 있는 외부 API 세 개와 집에 둔 서버 한 대로 굴리는 구조라, 한도 초과와 장비 장애를 직접 겪고 막는 일이 이 프로젝트의 핵심이었습니다.",
+        "읽고 싶은 책을 찾으면 가까운 도서관 소장 여부와 온라인 가격을 한 화면에서 보여 주는 서비스입니다. 2026년 5월에 시작해 프론트(Next.js), API 게이트웨이(Cloudflare Workers), 백엔드(Spring Boot 3.5 + Kotlin 2.0 + MongoDB), 집 미니PC 인프라까지 혼자 만들고 운영합니다. 약 31만 권의 도서 코퍼스와 약 32만 URL의 사이트맵을 서빙하며, 2026년 9월 기준 월 방문 약 8만 회·네이버 검색 클릭 하루 약 2천 회이고, 2026년 9월~10월 초 기준 월 20만~30만 원대 제휴 수익이 납니다. 호출 한도가 있는 외부 API 세 개와 집에 둔 서버 한 대로 굴리는 구조라, 한도 초과와 장비 장애를 직접 겪고 막는 일이 이 프로젝트의 핵심이었습니다.",
       techStack: [
         "Kotlin",
         "Spring Boot 3.5",
@@ -896,7 +896,7 @@ const basePortfolioData: PortfolioData = {
         {
           title: "하루 30,000회 호출 예산 설계 (도서관 정보나루 API)",
           items: [
-            "하루 30,000회·지정 IP에서만 쓸 수 있는 공공 API — 매일 돌던 전체 크롤(약 22,800회, 한도의 76%)을 주 1회로 줄이고 평일은 신간만 수집",
+            "하루 30,000회·지정 IP에서만 쓸 수 있는 공공 API — 매일 돌던 전체 크롤(예산표 추정 약 22,800회, 한도의 76%)을 주 1회로 줄이고 평일은 신간만 수집",
             "호출 수를 MongoDB에 주기 저장해 재시작해도 0으로 돌아가지 않게 하고, 소비처별 차단선(줄거리 보강 60%·대출 알림 85%·소장 조회 90%·전체 100%)을 두어 검색·상세 같은 핵심 호출이 마지막까지 남도록 설계",
             "이틀 연속 울린 한도 80% 경보의 원인이 JS를 실행하는 봇의 상세·키워드 호출임을 확인 — Worker의 크롤러 게이트로 막고 보강 작업 상한을 낮춰 일 사용량을 한도의 19~23%로 내림 (2026.09.23~24 실측)",
             "이후 다시 늘어난 봇 트래픽은 WAF 규칙으로 차단 — WAF·캐시 수정이 반영된 뒤 Worker 경유 상세 호출은 하루 약 5,600회 (2026.09.28~10.01 평균) → 약 2,100~3,000회 (2026.10.13~15)",
@@ -906,7 +906,7 @@ const basePortfolioData: PortfolioData = {
           title: "저장 장치 장애와 단계별 가드",
           items: [
             "외장 SSD가 USB 순간 끊김으로 언마운트된 상태에서 컨테이너가 재시작되면 내장 디스크의 옛 사본 DB로 붙는 장애 — 한 번은 약 6일 동안 옛 데이터로 운영된 뒤에야 발견",
-            "센티넬 파일, MongoDB 마커 문서, 기동 가드(SSD가 아니면 DB 기동 거부), 매시 점검 메일을 단계적으로 추가 — 감지 시간 약 6일 → 24시간 → 1시간, 그 뒤 같은 유형의 장애(2026.09)에서는 사본 DB 운영 없이 수 분 만에 복구",
+            "센티넬 파일, MongoDB 마커 문서, 기동 가드(SSD가 아니면 DB 기동 거부), 매시 점검 메일을 단계적으로 추가 — 감지 시간 약 6일 → 24시간 → 1시간, 1시간 안에 감지한 같은 유형의 장애(2026.09)에서는 사본 DB 운영 없이 수 분 만에 복구",
             "'옛 사본으로 계속 서비스'보다 '잠깐의 다운타임'이 낫다고 판단해 기동 거부를 선택",
             "남은 과제: I/O가 멈추는 형태의 장애에서는 내부 가드가 침묵했음 — 외부 헬스체크와 하드웨어 교체가 다음 단계",
           ],
@@ -924,7 +924,7 @@ const basePortfolioData: PortfolioData = {
           items: [
             "메모리 + 디스크 JSON으로 돌던 Java 백엔드가 OOM으로 죽은 뒤 Spring Boot 3.5 + Kotlin + MongoDB로 이전 (2026.05~06)",
             "옛 컨트롤러 7개의 매핑 31개 경로를 새 코드와 전수 대조하고, AI 에이전트 병렬 비교로 줄 단위 대조까지 돌려 내부 로직 회귀 8건을 찾아 복원 (2026.06)",
-            "문서 전체를 교체하던 야간 크롤 저장이 다른 쓰기를 덮어쓰던 lost update를 필드 단위 $set/$inc로 차단, 코퍼스에 없는 ISBN을 조회할 때마다 돌던 29만 건 COLLSCAN은 폴백 조건 수정과 sparse 인덱스로 제거",
+            "문서 전체를 교체하던 야간 크롤 저장이 다른 쓰기를 덮어쓰던 lost update를 필드 단위 $set/$inc로 차단 (2026.06), 코퍼스에 없는 ISBN을 조회할 때마다 돌던 29만 건 COLLSCAN은 폴백 조건 수정과 sparse 인덱스로 제거 (2026.09)",
             "포인트·출석은 서버 권위(조건부 원자 업데이트), 찜·독서 일지는 rev 기반 last-write-wins로 기기 간 동기화",
           ],
         },
@@ -943,7 +943,7 @@ const basePortfolioData: PortfolioData = {
         },
       ],
       achievements: [
-        "2026.09 기준 월 방문 약 8만 회·페이지뷰 약 13만 회 (Cloudflare Web Analytics·봇 필터 적용), 네이버 검색 클릭 하루 약 2천 회, 월 20만~30만 원대 제휴 수익 (2026.09~10 기준)",
+        "2026.09 기준 월 방문 약 8만 회·페이지뷰 약 13만 회 (Cloudflare Web Analytics·봇 필터 적용), 네이버 검색 클릭 하루 약 2천 회, 월 20만~30만 원대 제휴 수익 (2026.09~10월 초 기준)",
         "네이버에 약 21만 페이지 색인 (2026.09, 사이트맵 약 32만 URL), 2회 이상 출석한 사용자 약 3,700명 (2026.10 초)",
         "외부 API 이용 제한과 저장 장치 장애를 겪을 때마다 원인 기록 → 가드 → 테스트로 남겨 같은 장애의 감지·복구 시간을 단축",
         "프론트·API 게이트웨이·백엔드·인프라를 혼자 운영하며 2026.05~10 사이 PR 368건 머지",

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="t d">
   <title id="t">dadok.kr system architecture</title>
-  <desc id="d">Users and search crawlers reach a Next.js web worker on Cloudflare. An API worker keeps secrets, caches responses, calls Kakao directly, and calls Coupang through a global rate limiter. A Cloudflare Tunnel connects the API worker to a Spring Boot and MongoDB backend running on a home mini PC, which calls the library API under a daily call budget.</desc>
+  <desc id="d">Users and search crawlers reach a Next.js frontend worker on Cloudflare. An API worker keeps secrets, caches responses, calls Kakao directly, and calls Coupang through a global rate limiter. A Cloudflare Tunnel connects the API worker to a Spring Boot and MongoDB backend running on a home mini PC, which calls the library API under a daily call budget.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
