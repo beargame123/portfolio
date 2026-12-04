@@ -1262,7 +1262,7 @@ const basePortfolioData: PortfolioData = {
     { institution: "대덕SW마이스터고", degree: "소프트웨어개발학과", period: "2024.01", status: "졸업" },
   ],
   awards: [{ name: "앱잼 장려상", date: "2022.12.17", project: "MBOOK" }],
-  certifications: [{ name: "정보처리기능사" }, { name: "정보기기운용기능사" }],
+  certifications: [{ name: "정보처리기능사" }, { name: "정보기기운용기능사" }, { name: "스크래치자격증" }],
 }
 
 export const portfolioData: PortfolioData = {
