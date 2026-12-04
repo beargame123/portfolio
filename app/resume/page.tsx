@@ -10,7 +10,7 @@ import type { Project } from "@/app/data"
 
 export const metadata: Metadata = {
   title: "김호영 | 이력서",
-  description: "백엔드 개발자 김호영의 이력서 — 경력, 대표 프로젝트, 기술.",
+  description: "백엔드 개발자 김호영의 이력서입니다. 경력, 대표 프로젝트, 기술을 담았습니다.",
 }
 
 const allProjects = [...portfolioData.workProjects, ...portfolioData.personalProjects]
@@ -177,7 +177,7 @@ export default function ResumePage() {
             {portfolioData.awards.map((award) => (
               <li key={award.name}>
                 <span className="font-semibold text-slate-900">수상</span> {award.name}
-                {award.project ? ` — ${award.project}` : ""}
+                {award.project ? ` (${award.project})` : ""}
                 {award.date ? ` (${award.date})` : ""}
               </li>
             ))}
@@ -185,7 +185,7 @@ export default function ResumePage() {
         </section>
 
         <p className="mt-6 text-[11px] text-slate-500">
-          프로젝트별 상세(문제·원인·조치·수치): {bare(portfolioData.siteUrl)}
+          프로젝트별 자세한 내용: {bare(portfolioData.siteUrl)}
         </p>
       </div>
     </div>
