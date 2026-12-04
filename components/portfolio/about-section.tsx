@@ -7,15 +7,15 @@ export function AboutSection() {
   return (
     <section id="about" className="scroll-mt-24 pb-12 lg:pb-16">
       <SectionTitle title="About" number="01" />
-      <div className="max-w-[68ch] space-y-4 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
+      <div className="max-w-[68ch] space-y-4 text-pretty text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
         {portfolioData.introduction.map((line, index) => (
           <p key={index}>{line}</p>
         ))}
       </div>
 
       <div className="mt-7">
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">Writing</h3>
-        <div className="space-y-2.5">
+        <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Writing</h3>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
           {portfolioData.blogLinks.map((blog) => (
             <Link
               key={blog.name}

@@ -21,9 +21,9 @@ export default function PortfolioPage() {
           <Sidebar />
           <main className="min-w-0 pt-2 lg:py-24">
             <AboutSection />
-            <SkillsSection />
             <ExperienceSection />
             <ProjectsSection />
+            <SkillsSection />
             <EducationSection />
             <AwardsCertsSection />
             <Footer />

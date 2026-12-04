@@ -10,7 +10,7 @@ export const iframeAllow =
 export const chip =
   "rounded-md border border-black/10 bg-black/[0.04] px-2 py-0.5 text-[12px] text-slate-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-zinc-400"
 
-const label = "mb-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500"
+const label = "mb-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
 const marker = "list-disc space-y-1 pl-5 marker:text-slate-300 dark:marker:text-zinc-600"
 const imgBorder = "border-black/10 dark:border-white/10"
 // 직접 그린 다이어그램(SVG)은 작은 썸네일로 자르면 읽을 수 없어 폭 전체로, 잘리지 않게 보여 준다.
@@ -67,39 +67,56 @@ export function ProjectDetails({ project }: { project: Project }) {
                 ></iframe>
               </div>
             ) : (
-              <ImagePreviewDialog imageUrl={task.imageUrl} altText={task.title}>
-                {Array.isArray(task.imageUrl) ? (
-                  <div className="mt-2 flex cursor-pointer flex-wrap gap-2">
-                    {task.imageUrl.map((url, index) => (
-                      <div key={index} className={`relative h-16 w-24 overflow-hidden rounded-md border ${imgBorder}`}>
-                        <Image
-                          src={url}
-                          alt={`${task.title} ${index + 1}`}
-                          fill
-                          className="object-cover transition-transform duration-300 hover:scale-110"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div
-                    className={`relative mt-2 cursor-pointer overflow-hidden rounded-md border ${imgBorder} ${
-                      isDiagram(task.imageUrl) ? "aspect-[16/10] w-full" : "h-[150px] w-[200px]"
-                    }`}
-                  >
-                    <Image
-                      src={task.imageUrl as string}
-                      alt={task.title}
-                      fill
-                      className={
-                        isDiagram(task.imageUrl)
-                          ? "object-contain"
-                          : "object-cover transition-transform duration-300 hover:scale-110"
-                      }
-                    />
-                  </div>
+              <>
+                <ImagePreviewDialog imageUrl={task.imageUrl} altText={task.title} imageAlt={task.imageAlt}>
+                  {Array.isArray(task.imageUrl) ? (
+                    <button
+                      type="button"
+                      aria-label={`${task.title} 이미지 ${task.imageUrl.length}장 크게 보기`}
+                      className="mt-2 flex cursor-zoom-in flex-wrap gap-2 text-left"
+                    >
+                      {task.imageUrl.map((url, index) => (
+                        <span key={index} className={`relative block h-16 w-24 overflow-hidden rounded-md border ${imgBorder}`}>
+                          {/* object-top: 세로로 긴 폰 캡처를 가운데로 자르면 빈 흰 칸만 남는다 */}
+                          <Image
+                            src={url}
+                            alt={`${task.title} ${index + 1}`}
+                            fill
+                            className="object-cover object-top transition-transform duration-300 hover:scale-110"
+                          />
+                        </span>
+                      ))}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-label={`${task.title} 이미지 크게 보기`}
+                      aria-describedby={task.imageAlt ? `${project.id}-task-${idx}-image` : undefined}
+                      className={`relative mt-2 block cursor-zoom-in overflow-hidden rounded-md border ${imgBorder} ${
+                        isDiagram(task.imageUrl) ? "aspect-[16/10] w-full" : "h-[150px] w-[200px]"
+                      }`}
+                    >
+                      <Image
+                        id={`${project.id}-task-${idx}-image`}
+                        src={task.imageUrl as string}
+                        alt={task.imageAlt ?? task.title}
+                        fill
+                        className={
+                          isDiagram(task.imageUrl)
+                            ? "object-contain"
+                            : `object-cover ${task.imagePosition === "left" ? "object-left " : ""}transition-transform duration-300 hover:scale-110`
+                        }
+                      />
+                    </button>
+                  )}
+                </ImagePreviewDialog>
+                {task.imageCaption && (
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                    {task.imageCaption}
+                    <span className="sm:hidden"> 그림을 누르면 크게 볼 수 있습니다.</span>
+                  </p>
                 )}
-              </ImagePreviewDialog>
+              </>
             ))}
         </div>
       ))}
@@ -121,37 +138,46 @@ export function ProjectDetails({ project }: { project: Project }) {
 }
 
 export function ProjectLinks({ project }: { project: Project }) {
-  const cls = "h-[18px] w-[18px] text-slate-500 transition-colors hover:text-amber-600 dark:hover:text-amber-400"
+  // 아이콘만 있으면 무엇이 열리는지 알 수 없어 글자를 붙인다. 유튜브 시연 영상은 사이트가 아니라 영상이라고 쓴다
+  const cls =
+    "inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 transition-colors hover:text-amber-600 dark:text-slate-400 dark:hover:text-amber-400"
+  const icon = "h-4 w-4"
   return (
     <>
       {project.liveUrl && (
-        <Link href={project.liveUrl} target="_blank" rel="noopener noreferrer" title="Live / 사이트">
-          <ExternalLink className={cls} />
+        <Link href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={cls}>
+          <ExternalLink className={icon} />
+          {/youtube\.com|youtu\.be/.test(project.liveUrl) ? "시연 영상" : "사이트"}
         </Link>
       )}
       {project.playStoreUrl && (
-        <Link href={project.playStoreUrl} target="_blank" rel="noopener noreferrer" title="Google Play">
-          <Smartphone className={cls} />
+        <Link href={project.playStoreUrl} target="_blank" rel="noopener noreferrer" className={cls}>
+          <Smartphone className={icon} />
+          Google Play
         </Link>
       )}
       {project.githubUrl && (
-        <Link href={project.githubUrl} target="_blank" rel="noopener noreferrer" title="GitHub">
-          <Github className={cls} />
+        <Link href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={cls}>
+          <Github className={icon} />
+          GitHub
         </Link>
       )}
       {project.npmUrl && (
-        <Link href={project.npmUrl} target="_blank" rel="noopener noreferrer" title="npm">
-          <Package className={cls} />
+        <Link href={project.npmUrl} target="_blank" rel="noopener noreferrer" className={cls}>
+          <Package className={icon} />
+          npm
         </Link>
       )}
       {project.figmaUrl && (
-        <Link href={project.figmaUrl} target="_blank" rel="noopener noreferrer" title="Figma">
-          <Figma className={cls} />
+        <Link href={project.figmaUrl} target="_blank" rel="noopener noreferrer" className={cls}>
+          <Figma className={icon} />
+          Figma
         </Link>
       )}
       {project.notionUrl && project.notionUrl !== "노션 비공개" && project.notionUrl.trim() !== "" && (
-        <Link href={project.notionUrl} target="_blank" rel="noopener noreferrer" title="Notion">
-          <FileText className={cls} />
+        <Link href={project.notionUrl} target="_blank" rel="noopener noreferrer" className={cls}>
+          <FileText className={icon} />
+          Notion
         </Link>
       )}
     </>

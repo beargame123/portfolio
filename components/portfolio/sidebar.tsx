@@ -7,9 +7,9 @@ import { portfolioData } from "@/app/data"
 
 const navItems = [
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
   { id: "experience", label: "Career" },
   { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
   { id: "awards-certs", label: "Awards" },
 ]
@@ -55,6 +55,7 @@ export function Sidebar() {
         <p className="mt-3 text-[15px] font-semibold tracking-tight text-amber-700 dark:text-amber-400">
           {portfolioData.title}
         </p>
+        <p className="mt-1.5 text-pretty text-[13px] leading-relaxed text-slate-600 dark:text-slate-400">{portfolioData.careerSummary}</p>
         <p className="mt-5 font-mono text-[12px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
           Slowly but accurately
         </p>
@@ -77,7 +78,7 @@ export function Sidebar() {
           </a>
         </div>
 
-        <nav className="mt-16 hidden lg:block" aria-label="In-page">
+        <nav className="mt-16 hidden lg:block" aria-label="페이지 내 이동">
           <ul className="space-y-4">
             {navItems.map((item) => {
               const isActive = active === item.id
@@ -95,7 +96,7 @@ export function Sidebar() {
                       className={`text-xs font-semibold uppercase tracking-[0.18em] transition-colors ${
                         isActive
                           ? "text-amber-700 dark:text-amber-400"
-                          : "text-slate-500 group-hover:text-slate-900 dark:group-hover:text-slate-200"
+                          : "text-slate-500 group-hover:text-slate-900 dark:text-slate-400 dark:group-hover:text-slate-200"
                       }`}
                     >
                       {item.label}
@@ -116,6 +117,7 @@ export function Sidebar() {
             target="_blank"
             rel="noopener noreferrer"
             title={link.name}
+            aria-label={link.name}
             className="text-slate-500 transition-colors hover:text-amber-600 dark:hover:text-amber-400"
           >
             <link.icon className="h-5 w-5" />
