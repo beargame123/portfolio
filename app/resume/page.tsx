@@ -25,7 +25,7 @@ const bare = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
 
 function Heading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mb-2.5 border-b border-slate-300 pb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">
+    <h2 className="mb-2.5 border-b border-slate-300 pb-1 text-[14px] font-bold text-slate-900">
       {children}
     </h2>
   )
@@ -91,7 +91,7 @@ export default function ResumePage() {
                 <div className="flex items-baseline justify-between gap-4">
                   <p className="font-semibold text-slate-900">
                     {exp.company}
-                    <span className="ml-2 font-normal text-slate-600">
+                    <span className="block font-normal text-slate-600 sm:ml-2 sm:inline">
                       {exp.role}
                       {exp.department ? ` · ${exp.department}` : ""}
                     </span>
@@ -123,10 +123,10 @@ export default function ResumePage() {
                   </div>
                   <p className="text-slate-600">
                     {p.shortDescription}
-                    {p.role ? ` · ${p.role}` : ""}
+                    {p.role ? ` | ${p.role}` : ""}
                     {url && (
                       <>
-                        {" · "}
+                        {" | "}
                         <a href={url} className={link}>
                           {bare(url)}
                         </a>
@@ -152,7 +152,14 @@ export default function ResumePage() {
             {portfolioData.skillCategories.map((category) => (
               <div key={category.name} className="flex gap-3">
                 <dt className="w-24 shrink-0 font-semibold text-slate-700">{category.name}</dt>
-                <dd>{category.skills.map((skill) => skill.name).join(" · ")}</dd>
+                <dd>
+                  {category.skills.map((skill, i) => (
+                    <span key={skill.name}>
+                      {i > 0 && "\u00a0· "}
+                      <span className="whitespace-nowrap">{skill.name}</span>
+                    </span>
+                  ))}
+                </dd>
               </div>
             ))}
           </dl>
@@ -177,8 +184,7 @@ export default function ResumePage() {
             {portfolioData.awards.map((award) => (
               <li key={award.name}>
                 <span className="font-semibold text-slate-900">수상</span> {award.name}
-                {award.project ? ` (${award.project})` : ""}
-                {award.date ? ` (${award.date})` : ""}
+                {(award.project || award.date) && ` (${[award.project, award.date].filter(Boolean).join(", ")})`}
               </li>
             ))}
           </ul>

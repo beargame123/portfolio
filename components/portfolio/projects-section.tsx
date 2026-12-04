@@ -15,11 +15,6 @@ const STORAGE_KEY = "portfolio:lastFolder"
 const work = portfolioData.workProjects
 const personal = portfolioData.personalProjects
 
-// 폴더를 열지 않아도 보이는 대표 프로젝트 (app/data.ts flagshipIds 순서)
-const flagship = portfolioData.flagshipIds
-  .map((id) => [...work, ...personal].find((p) => p.id === id))
-  .filter((p): p is Project => p !== undefined)
-
 type FolderNode = {
   key: string
   label: string
@@ -64,6 +59,11 @@ function countProjects(node: FolderNode): number {
   return node.projects?.length ?? 0
 }
 
+// 폴더를 열기 전에 안에 든 프로젝트를 짐작할 수 있게 타일에 이름을 보여 준다(폴더 형태는 유지, 12/4 조사)
+function projectNames(node: FolderNode): string[] {
+  return node.children ? node.children.flatMap(projectNames) : (node.projects ?? []).map((p) => p.name)
+}
+
 function resolveNode(pathKeys: string[]): FolderNode | null {
   let nodes: FolderNode[] = folders
   let node: FolderNode | null = null
@@ -103,6 +103,11 @@ function FolderGrid({ nodes, onOpen }: { nodes: FolderNode[]; onOpen: (key: stri
           </span>
           <span className="text-center text-sm font-medium text-slate-800 dark:text-slate-200">{n.label}</span>
           <span className="text-xs text-slate-500 dark:text-slate-400">{countProjects(n)}개</span>
+          <span className="hidden sm:block">
+            <span className="line-clamp-3 text-center text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+              {projectNames(n).join(" · ")}
+            </span>
+          </span>
         </button>
       ))}
     </div>
@@ -118,7 +123,7 @@ function OtherProjectItem({ project }: { project: Project }) {
 
   return (
     <AccordionItem value={project.id} className="border-none">
-      <AccordionTrigger className="gap-4 px-4 py-3 text-left hover:bg-slate-100 hover:no-underline dark:hover:bg-slate-800/30 [&>svg]:shrink-0 [&>svg]:text-slate-500">
+      <AccordionTrigger className="min-w-0 gap-4 px-4 py-3 text-left hover:bg-slate-100 hover:no-underline dark:hover:bg-slate-800/30 [&>svg]:shrink-0 [&>svg]:text-slate-500">
         <span className="flex min-w-0 flex-1 items-center gap-2.5">
           <FileCode2 className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
           <span className="block min-w-0">
@@ -138,7 +143,7 @@ function OtherProjectItem({ project }: { project: Project }) {
           <p className="text-sm text-slate-500">상세 내용이 아직 정리되어 있지 않습니다.</p>
         )}
         {hasProjectLinks(project) && (
-          <div className="mt-4 flex items-center gap-4 border-t border-black/[0.08] pt-3 dark:border-white/[0.08]">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-black/[0.08] pt-3 dark:border-white/[0.08]">
             <ProjectLinks project={project} />
           </div>
         )}
@@ -212,16 +217,7 @@ export function ProjectsSection() {
 
   return (
     <section id="projects" className="scroll-mt-24 border-t border-[var(--hairline)] py-12 lg:py-16">
-      <SectionTitle title="Projects" number="04" />
-
-      <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">대표 프로젝트</h3>
-      <div className="mb-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-        {flagship.map((p) => (
-          <ProjectCard key={p.id} project={p} detail="dialog" />
-        ))}
-      </div>
-
-      <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">전체 프로젝트</h3>
+      <SectionTitle title="Projects" number="03" />
 
       {resumePath && (
         <div className="mb-6 flex flex-col gap-3 rounded-xl border border-amber-500/30 bg-amber-500/[0.08] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
@@ -249,12 +245,12 @@ export function ProjectsSection() {
         </div>
       )}
 
-      <p className="mb-4 text-xs text-slate-500 dark:text-slate-400">폴더를 클릭하면 창이 열립니다.</p>
+      <p className="mb-4 text-xs text-slate-500 dark:text-slate-400">폴더를 누르면 프로젝트 목록이 열립니다.</p>
 
       <FolderGrid nodes={folders} onOpen={(key) => navigate([key])} />
 
       <Dialog open={open} onOpenChange={(o) => !o && navigate([])}>
-        <DialogContent className="flex max-h-[85vh] w-[calc(100%-2rem)] max-w-2xl flex-col gap-0 overflow-hidden border-black/10 p-0 dark:border-white/10">
+        <DialogContent className="flex max-h-[85vh] w-[calc(100%-2rem)] max-w-2xl flex-col gap-0 overflow-hidden rounded-xl sm:rounded-xl border-black/10 p-0 dark:border-white/10">
           <DialogHeader className="flex flex-row items-center gap-2 space-y-0 border-b border-black/10 px-4 py-3 pr-12 text-left dark:border-white/10">
             {displayPath.length > 1 && (
               <button
