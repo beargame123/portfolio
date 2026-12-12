@@ -144,12 +144,11 @@ const basePortfolioData: PortfolioData = {
   name: "김호영",
   title: "Backend Developer",
   siteUrl: "https://kimhoyoung-portfolio.vercel.app",
-  careerSummary: "경력 약 3년 2개월 (제론소프트엔·휴라 재직 약 1년 8개월, 프리랜서 1년 6개월)",
+  careerSummary: "경력 약 3년 2개월",
   profileImageUrl: "/profile-image.jpg",
   coverImageUrl: "https://www.notion.so/images/page-cover/solid_yellow.png",
   introduction: [
-    "Kotlin과 Spring Boot로 백엔드를 개발합니다. IT 자산관리 솔루션 제로셋(ZeroSet)에서 변경 이력을 남기고 현재 상태의 무결성을 증명하는 Ledger 라이브러리를 설계해 만들었습니다. 수집 큐 적체는 운영에 가까운 규모로 로컬에 재현해 원인 네 가지를 찾아 고쳤고, 로컬 부하 측정에서 처리량이 45.3건/초에서 136.6건/초로 약 3배 올랐습니다. 수정 전후 모두 Ledger 쓰기가 동시에 도는 조건에서 같은 데이터로 잰 값입니다.",
-    "도서관 대출 정보와 온라인 가격을 함께 보는 도서 검색 서비스 다독다독(dadok.kr)을 혼자 만들어 운영합니다. 2026년 9월 기준 월 방문은 약 8만 회이고, 제휴 수익이 납니다. 쿠팡 파트너스 API 이용 제한을 겪은 뒤 전역 레이트 리미터를 만들었고, 외장 SSD 언마운트 장애의 감지 시간은 약 6일에서 1시간으로 줄였습니다.",
+    "Kotlin과 Spring Boot로 서버를 만드는 백엔드 개발자입니다. 회사에서는 IT 자산관리 솔루션 제로셋(ZeroSet)의 백엔드를 맡았고, 개인적으로는 도서 검색 서비스 다독다독(dadok.kr)을 혼자 만들어 운영하고 있습니다.",
   ],
   contactLinks: [
     { name: "Email", url: "mailto:hoyoung7827@gmail.com", icon: Mail, text: "hoyoung7827@gmail.com"},
@@ -249,9 +248,9 @@ const basePortfolioData: PortfolioData = {
       role: "Backend Developer",
       period: "2025.12 ~ 2026.11",
       description: [
-        "IT 자산관리 솔루션 ZeroSet 백엔드에서 멀티 레포 MSA를 모노레포로 합치고 헥사고날 구조로 정리",
-        "Ledger 라이브러리를 직접 설계해 서비스 4개, 도메인 7개에 적용",
-        "수집 큐 적체는 로컬에서 부하를 재현해 원인 네 가지를 고쳤고, MongoDB WriteConflict와 알림 수천 건 중복도 원인을 찾아 수정",
+        "IT 자산관리 솔루션 ZeroSet 백엔드 개발",
+        "변경 이력을 남기는 Ledger 라이브러리를 설계해 여러 서비스에 적용",
+        "운영에서만 생기던 문제를 로컬에 재현해 원인을 찾아 고침",
       ],
     },
     {
@@ -259,8 +258,8 @@ const basePortfolioData: PortfolioData = {
       role: "Backend, Frontend Developer",
       period: "2024.05 ~ 2025.10",
       description: [
-        "OTT 구독권 커머스 아임오티티 풀스택 단독 개발·운영 (서비스 매출 약 1.2억 원)",
-        "타로 상담 플랫폼 타로픽 백엔드를 혼자 설계해 만듦. PG 결제(포트원·KG이니시스), WebSocket 실시간 상태, OAuth2 인증 포함",
+        "OTT 구독권 쇼핑몰 아임오티티를 혼자 개발하고 운영",
+        "타로 상담 플랫폼 타로픽 백엔드 개발",
       ],
     },
     {
@@ -269,7 +268,7 @@ const basePortfolioData: PortfolioData = {
       period: "2023.10 ~ 2024.04",
       department: "SW개발팀",
       description: [
-        "실시간 PS-LTE 신호 탐지 서비스 백엔드 단독 개발. Rust·gRPC 스트림으로 데이터를 보내며 전송 주기를 1초 → 0.1초로 줄임",
+        "실시간 PS-LTE 신호 탐지 서비스 백엔드를 Rust로 혼자 개발",
       ],
     },
     {
