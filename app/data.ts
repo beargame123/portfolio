@@ -144,7 +144,7 @@ const basePortfolioData: PortfolioData = {
   name: "김호영",
   title: "Backend Developer",
   siteUrl: "https://kimhoyoung-portfolio.vercel.app",
-  careerSummary: "경력 약 3년 2개월",
+  careerSummary: "경력 약 3년 2개월 · 산업기능요원 보충역(전직 대상)",
   profileImageUrl: "/profile-image.jpg",
   coverImageUrl: "https://www.notion.so/images/page-cover/solid_yellow.png",
   introduction: [
@@ -248,6 +248,7 @@ const basePortfolioData: PortfolioData = {
       role: "Backend Developer",
       period: "2025.12 ~ 2026.11",
       description: [
+        "산업기능요원(보충역)으로 복무, 전직 승인(2026.11)",
         "IT 자산관리 솔루션 ZeroSet 백엔드 개발",
         "변경 이력을 남기는 Ledger 라이브러리를 설계해 여러 서비스에 적용",
         "운영에서만 생기던 문제를 로컬에 재현해 원인을 찾아 고침",
